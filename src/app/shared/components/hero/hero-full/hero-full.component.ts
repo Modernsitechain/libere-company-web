@@ -4,12 +4,14 @@ import {
   input,
   signal
 } from '@angular/core';
+import { IconComponent } from '@shared/components/icon/icon.component';
+import { LabelComponent } from '@shared/components/label/label.component';
 import { ButtonDirective } from '@shared/directives';
 
 @Component({
   selector: 'app-hero-full',
   standalone: true,
-  imports: [ButtonDirective],
+  imports: [ButtonDirective, LabelComponent, IconComponent],
   templateUrl: './hero-full.component.html',
   styleUrl: './hero-full.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

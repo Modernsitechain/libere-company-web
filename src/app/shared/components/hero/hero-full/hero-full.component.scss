@@ -38,19 +38,23 @@
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: rgba(black, 30%);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
     color: white;
-    border: none;
     cursor: pointer;
-    padding: 10px;
+    padding: 1rem;
     z-index: 10;
+    border-radius: i.border-radius('full');
+
+    @include i.flex(center, center);
 
     &.prev {
-      left: 10px;
+      left: 1rem;
     }
 
     &.next {
-      right: 10px;
+      right: 1rem;
     }
   }
 }
@@ -72,11 +76,11 @@
   .text {
     @include i.flex-column(center, center);
     h1 {
-      font-size: 8rem;
+      font-size: 4.5rem;
       text-align: center;
       font-weight: bold;
       color: white;
-      line-height: 8rem;
+      line-height: 5rem;
     }
 
     p {
