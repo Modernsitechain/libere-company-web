@@ -40,11 +40,7 @@
             "stylePreprocessorOptions": {
               "includePaths": ["src/styles"]
             },
-            "scripts": [],
-            "allowedCommonJsDependencies": [
-              "dayjs",
-              "dayjs/plugin/timezone"
-            ]
+            "scripts": []
           },
           "configurations": {
             "production": {
@@ -129,6 +125,6 @@
   },
   "cli": {
     "schematicCollections": ["@angular-eslint/schematics"],
-    "analytics": "2cee3c26-9114-4eaf-b0ec-accf98d0edb8"
+    "analytics": false
   }
 }
