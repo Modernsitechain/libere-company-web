@@ -8,8 +8,8 @@
       </div>
     }
   </div>
-  <button class="prev" type="button" (click)="previous()">&#10094;</button>
-  <button class="next" type="button" (click)="next()">&#10095;</button>
+  <button class="carousel-button prev" type="button" (click)="previous()">&#10094;</button>
+  <button class="carousel-button next" type="button" (click)="next()">&#10095;</button>
 
   <div class="main-content">
     <div class="text">
@@ -20,6 +20,8 @@
       </p>
     </div>
 
-    <div class="description"></div>
+    <div class="content-button">
+      <button appButton="blur">BOOK NOW</button>
+    </div>
   </div>
 </div>

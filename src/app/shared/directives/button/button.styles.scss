@@ -1,0 +1,217 @@
+@use "includes" as i;
+@use "themes" as t;
+
+@use "sass:map";
+
+$button-sizes: (
+  "sm": 2rem,
+  "md": 2.875rem,
+  "lg": 3.125rem,
+);
+
+@function button-size($size) {
+  @return map.get($button-sizes, $size);
+}
+.button {
+  @include i.flex(center, center, true);
+  cursor: pointer;
+  color: inherit;
+  white-space: nowrap;
+  text-decoration: none;
+  background-color: transparent;
+  transition: background-color 125ms;
+
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+
+  &.square {
+    padding: 0;
+  }
+
+  &.rounded {
+    &-none {
+      border-radius: i.border-radius("none");
+    }
+    
+    &-md {
+      border-radius: i.border-radius("md");
+    }
+
+    &-full {
+      border-radius: i.border-radius("full");
+    }
+
+    &-circle {
+      border-radius: 100%;
+    }
+  }
+
+  &.disabled,
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+
+  &.btn-loading {
+    pointer-events: none;
+    cursor: not-allowed;
+  }
+
+  &.btn-stretch {
+    width: 100%;
+    flex: 1;
+  }
+
+  &.btn-shrink {
+    flex-shrink: 1;
+    width: auto;
+  }
+
+  &.sharp-corners {
+    border-radius: 0;
+  }
+}
+
+// SIZES
+.sm {
+  padding: .5rem 1rem;
+  @include t.text-sm();
+
+  .btn-square {
+    padding: 0;
+    aspect-ratio: 1 / 1;
+    width: inherit;
+    height: inherit;
+  }
+}
+
+.md {
+  padding: 0.625rem 2.25rem;
+  @include t.text-md();
+
+  .btn-square {
+    padding: 0;
+    aspect-ratio: 1 / 1;
+    width: inherit;
+    height: inherit;
+  }
+}
+
+.lg {
+  padding: 0.825rem 1.5rem;
+  @include t.text-lg();
+
+  .btn-square {
+    padding: 0;
+    aspect-ratio: 1 / 1;
+    width: inherit;
+    height: inherit;
+  }
+}
+
+// VARIANTS
+
+.variant-solid {
+  color: t.$white;
+  border: 1px solid transparent;
+  background-color: black;
+
+  &:hover,
+  &.btn-clicked {
+    background-color: black;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    background-color: t.get-color('neutral', 400);
+  }
+}
+
+.variant-blur {
+  color: t.$white;
+  border: 1px solid transparent;
+  background-color: rgba(white, 10%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+
+  font-weight: 500;
+
+  &:hover,
+  &.btn-clicked {
+    background-color: black;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    background-color: t.get-color('neutral', 400);
+  }
+}
+
+.variant-outline {
+  background-color: transparent;
+  color: t.get-color("primary");
+  border: 1px solid t.get-color("primary");
+  &:hover,
+  &.btn-clicked {
+    color: white;
+    border-color: white;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    background-color: t.get-color('neutral', 400);
+  }
+}
+
+.variant-text {
+  background-color: transparent;
+  color: t.get-color("primary");
+  border: 1px solid transparent;
+
+  &:hover,
+  &.btn-clicked {
+    background-color: t.get-color("primary", 50);
+    border-color: t.get-color("primary", 50);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    color: t.get-color('neutral', 600);
+  }
+}
+
+.variant-link {
+  background-color: transparent;
+  color: t.get-color("primary");
+  border: 1px solid transparent;
+  text-decoration: underline;
+
+  &:hover,
+  &.btn-clicked {
+    color: t.$core-accent-1;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    color: t.get-color('neutral', 600);
+  }
+}
+
+.variant-danger {
+  background-color: t.get-color("error", 100);
+  color: t.get-color('error', 600);
+  border: 1px solid transparent;
+  
+  &:hover,
+  &.btn-clicked {
+    background-color: t.get-color("error", 200);
+  }
+  
+  &:disabled {
+    cursor: not-allowed;
+    background-color: t.get-color("error", 100);
+    opacity: 0.4;
+  }
+}
