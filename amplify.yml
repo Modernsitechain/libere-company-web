@@ -2,10 +2,10 @@ frontend:
   phases:
     preBuild:
       commands:
-        - npm install    # Ganti npm ci dengan npm install biasa
+        - npm install 
     build:
       commands:
-        - npm run build  # Sesuaikan dengan script build di package.json
+        - npm run build --configuration=production
   artifacts:
     baseDirectory: dist/averos-company-website/browser/
     files:
