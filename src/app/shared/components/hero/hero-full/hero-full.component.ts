@@ -21,7 +21,7 @@ export class HeroFullComponent {
 
   public currentSlide = signal<number>(0);
 
-  private intervalId: any;
+  // private intervalId: any;
 
   // constructor() {
   //   this.startAutoSlide();
