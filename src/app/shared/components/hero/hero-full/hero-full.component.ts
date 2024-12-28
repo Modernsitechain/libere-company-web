@@ -23,9 +23,9 @@ export class HeroFullComponent {
 
   private intervalId: any;
 
-  constructor() {
-    this.startAutoSlide();
-  }
+  // constructor() {
+  //   this.startAutoSlide();
+  // }
 
   public next() {
     if (this.currentSlide() >= this.images().length - 1) {
@@ -43,15 +43,15 @@ export class HeroFullComponent {
     }
   }
 
-  private startAutoSlide() {
-    this.intervalId = setInterval(() => {
-      this.next();
-    }, 5000);
-  }
+  // private startAutoSlide() {
+  //   this.intervalId = setInterval(() => {
+  //     this.next();
+  //   }, 5000);
+  // }
 
-  ngOnDestroy() {
-    if (this.intervalId) {
-      clearInterval(this.intervalId);
-    }
-  }
+  // ngOnDestroy() {
+  //   if (this.intervalId) {
+  //     clearInterval(this.intervalId);
+  //   }
+  // }
 }
