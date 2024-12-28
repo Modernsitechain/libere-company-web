@@ -1,0 +1,25 @@
+<div class="carousel-container">
+  <div
+    class="carousel-track"
+    [style.transform]="'translateX(-' + currentSlide() * 100 + '%)'">
+    @for (image of images(); track $index) {
+      <div class="carousel-slide">
+        <img [src]="image" alt="image" />
+      </div>
+    }
+  </div>
+  <button class="prev" type="button" (click)="previous()">&#10094;</button>
+  <button class="next" type="button" (click)="next()">&#10095;</button>
+
+  <div class="main-content">
+    <div class="text">
+      <h1>Averos Photo</h1>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae vel
+        ex tempora alias corrupti obcaecati eum ipsum odio, qui ipsam.
+      </p>
+    </div>
+
+    <div class="description"></div>
+  </div>
+</div>
