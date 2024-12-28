@@ -1,0 +1,1 @@
+export * from './hero-full/hero-full.component'

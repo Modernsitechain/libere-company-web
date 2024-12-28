@@ -1,0 +1,104 @@
+@use "sass:map";
+
+$colors: (
+  "primary": (
+    50: #f0eeff,
+    100: #e3dffa,
+    200: #c8c1f5,
+    300: #a39ae2,
+    400: #8077c5,
+    500: black,
+    600: #3e3689,
+    700: #2c2573,
+    800: #1c175c,
+    900: #120e4c,
+  ),
+  "secondary": (
+    50: #fffaf1,
+    100: #feefd3,
+    200: #fedba8,
+    300: #fdc27d,
+    400: #e6a596,
+    500: #f98128,
+    600: #d6611d,
+    700: #b34514,
+    800: #902e0c,
+    900: #771d07,
+  ),
+  "tertiary": (
+    50: #fffdee,
+    100: #fef9d0,
+    200: #fdf1a1,
+    300: #fbe772,
+    400: #f8db4e,
+    500: #f4ca16,
+    600: #d1a910,
+    700: #af8a0b,
+    800: #8d6c07,
+    900: #755604,
+  ),
+  "neutral": (
+    100: #FCFBFA,
+    200: #EBE8E6,
+    300: #d9d5d3,
+    400: #c7c2c0,
+    500: #b5b1ae,
+    600: #918a89,
+    700: #6e6666,
+    800: #4a4444,
+    900: #262222,
+  ),
+  "error": (
+    100: #ffebed,
+    200: #ffcccf,
+    500: #f59994,
+    600: #f65142,
+    700: #da2b1e,
+    900: #bf1105,
+  ),
+  "success": (
+    50: #E7FDDF,
+    200: #CAFBC0,
+    500: #5CE06B,
+    700: #2EA150,
+    800: #1D8144,
+    900: #116B3C,
+  ),
+  "info": (
+    100: #d6fdff,
+    200: #aef6ff,
+    500: #35c2ff,
+    700: #1a73b7,
+    800: #105293,
+    900: #0a3a7a,
+  ),
+);
+
+@function get-color($color, $shade: 500) {
+  $config: map.get($colors, $color);
+  @return map.get($config, $shade);
+}
+
+$white: #ffffff;
+$black: #2a3a48;
+
+$core-primary: get-color("primary");
+$core-secondary: get-color("secondary");
+$core-tertiary: get-color("tertiary");
+$core-accent-1: #8F8BC2;
+$core-accent-2: #C5C2DA;
+$core-negative: get-color("error");
+$core-warning: get-color("tertiary");
+$core-success: get-color("success");
+$core-info: get-color("info");
+
+$semantic-stroke:  rgba(#5F51FF0D, 0.1);
+
+$content-primary: #2A3A48;
+$content-secondary: #4B4B4B;
+$content-tertiary: #5E5E5E;
+
+$background-light: get-color("primary", 50);
+
+$border-opaque: #5E5E5E;
+$border-selected: #2A3A48;

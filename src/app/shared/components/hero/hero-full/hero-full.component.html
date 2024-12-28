@@ -1,0 +1,35 @@
+<div class="carousel-container">
+  <div
+    class="carousel-track"
+    [style.transform]="'translateX(-' + currentSlide() * 100 + '%)'">
+    @for (image of images(); track $index) {
+      <div class="carousel-slide">
+        <img [src]="image" alt="image" />
+      </div>
+    }
+  </div>
+  <button class="carousel-button prev" type="button" (click)="previous()">
+    <app-icon name="saxArrowLeftOutline" />
+  </button>
+  <button class="carousel-button next" type="button" (click)="next()">
+    <app-icon name="saxArrowRight1Outline" />
+  </button>
+
+  <div class="main-content">
+    <div class="text">
+      <h1>Averos Photo</h1>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae vel
+        ex tempora alias corrupti obcaecati eum ipsum odio, qui ipsam.
+      </p>
+    </div>
+
+    <div class="content-button">
+      <button appButton="blur">
+        <app-label icon="saxArrowRight1Outline" iconPosition="right"
+          >Book Now</app-label
+        >
+      </button>
+    </div>
+  </div>
+</div>
