@@ -1,5 +1,5 @@
-@use "includes" as i;
-@use "themes" as t;
+@use 'includes' as i;
+@use 'themes' as t;
 
 :host {
   display: block;
@@ -55,13 +55,13 @@
   }
 }
 
-.main-content{
+.main-content {
   position: absolute;
   // border-radius: i.border-radius("lg");
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 60%;
+  width: 95%;
   height: 60%;
   // background-color: rgba(black, 20%);
   // -webkit-backdrop-filter: blur(10px);
@@ -69,16 +69,17 @@
 
   @include i.flex-column(center, center);
 
-  .text{
+  .text {
     @include i.flex-column(center, center);
-    h1{
-      font-size: 4rem;
+    h1 {
+      font-size: 8rem;
       text-align: center;
       font-weight: bold;
       color: white;
     }
 
-    p{
+    p {
+      font-size: 1rem;
       width: 60%;
       text-align: center;
       color: white;
