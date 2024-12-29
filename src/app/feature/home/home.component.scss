@@ -1,6 +1,116 @@
-@use "includes" as i;
-:host{
-    @include i.flex-column(center, center);
+@use 'includes' as i;
+@use "themes" as t;
+:host {
+  @include i.flex-column(center, center);
+  width: 100%;
+  height: fit-content;
+}
+
+.hero-content {
+  width: 100%;
+  height: 100%;
+  @include i.flex(flex-start, space-between);
+
+  .left {
+    height: 100%;
+    @include i.flex-column(flex-start, center);
+    gap: 2rem;
+  }
+
+  .right {
+    height: 100%;
+    @include i.flex-column(flex-start, center);
+  }
+}
+
+.service {
+  @include i.flex-column();
+  gap: 0.5rem;
+  padding-left: 2rem;
+
+  span {
+    color: white;
+    pointer-events: none;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  &__item {
+    color: rgba(white, 50%);
+    cursor: pointer;
+
+    &.active{
+      color:white;
+    }
+
+    p {
+      font-size: 3.5rem;
+      font-weight: 600;
+      transition: color 125ms;
+
+
+      &:hover {
+        color: white;
+      }
+    }
+  }
+}
+
+.services-desc {
+  width: 40vw;
+  height: 100%;
+  padding: 1rem 2rem;
+  margin: 1.5rem;
+
+  @include i.flex-column(flex-end, center);
+  text-align: right;
+  color: rgba(white, 0.9);
+
+
+  h3{
     width: 100%;
-    height: fit-content;
+    font-size: 4rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  
+  p{
+    line-height: 1.25rem;
+  }
+
+  &__buttons{
+    margin-top: 1rem;
+    @include i.flex();
+    gap: .5rem;
+  }
+}
+
+
+
+.main-content {
+  @include i.flex-column(center, center);
+  gap: 1.5rem;
+
+  .text {
+    @include i.flex-column(center, center);
+    h1 {
+      font-size: 4.5rem;
+      text-align: center;
+      font-weight: bold;
+      color: white;
+      line-height: 5rem;
+    }
+
+    p {
+      font-size: 1rem;
+      width: 60%;
+      text-align: center;
+      color: white;
+    }
+  }
+
+  .content-button {
+    @include i.flex();
+    gap: 0.625rem;
+  }
 }

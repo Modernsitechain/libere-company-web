@@ -1,5 +1,66 @@
-<app-hero-full-video/>
+<app-hero-full [images]="imagesList"></app-hero-full>
 
-<app-hero-full
-[images]="imagesList"
-></app-hero-full>
+<app-hero-full-video 
+[videoSource]="getService(this.serviceActive())?.videoSource || ''"
+[overlay]="true">
+  <div class="hero-content">
+    <div class="left">
+      <ul class="service">
+        <span>Our Services</span>
+        @for (service of services; track $index) {
+          <li
+            class="service__item"
+            [class.active]="serviceActive() === service.value"
+            (click)="setServiceActive(service.value)"
+            >
+            <p>
+              {{ service.label }}
+            </p>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="right">
+      <div class="services-desc">
+        <h3>
+          {{ getService(this.serviceActive())?.label }}
+        </h3>
+        <p>
+          {{ getService(this.serviceActive())?.desc }}
+        </p>
+
+        <div class="services-desc__buttons">
+          <button appButton="blur" [size]="'sm'">
+            <app-label icon="saxBook1Outline"
+              >Price List</app-label
+            >
+          </button>
+          <button appButton [size]="'sm'">
+            <app-label icon="saxImageOutline"
+              >Explore More</app-label
+            >
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- <div class="main-content">
+        <div class="text">
+          <h1>Averos Photo</h1>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae vel
+            ex tempora alias corrupti obcaecati eum ipsum odio, qui ipsam.
+          </p>
+        </div>
+    
+        <div class="content-button">
+          <button appButton="blur">
+            <app-label icon="saxArrowRight1Outline" iconPosition="right"
+              >Book Now</app-label
+            >
+          </button>
+        </div>
+      </div> -->
+</app-hero-full-video>

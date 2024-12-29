@@ -1,18 +1,12 @@
 <div class="video-container">
-  <!-- Overlay for better text readability if needed -->
-
   @if (overlay()) {
     <div
       class="overlay"
       [style.background-color]="overlayColor()"
       [style.opacity]="overlayOpacity()"></div>
   }
-
-  <!-- Video element -->
   <video
     #videoElement
-    class="background-video"
-    [poster]="poster()"
     [muted]="true"
     [loop]="true"
     [playsInline]="true"
@@ -21,8 +15,6 @@
     <source [src]="videoSource()" type="video/mp4" />
     Your browser does not support the video tag.
   </video>
-
-  <!-- Content projection -->
   <div class="content">
     <ng-content></ng-content>
   </div>
