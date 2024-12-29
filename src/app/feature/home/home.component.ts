@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { HeroFullComponent } from '@shared/components';
+import { HeroFullVideoComponent } from '@shared/components/hero/hero-full-video/hero-full-video.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [HeroFullComponent],
+  imports: [HeroFullComponent, HeroFullVideoComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
