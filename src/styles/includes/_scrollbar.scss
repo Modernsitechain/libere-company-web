@@ -1,8 +1,8 @@
 @use '../themes/colors';
 
 @mixin scrollbar(
-  $thumb-color: colors.get-color('primary', 300),
-  $background-color: colors.get-color('primary', 50)
+  $thumb-color: colors.get-color('neutral', 800),
+  $background-color: colors.get-color('neutral', 50)
 ) {
   // Define the track styles
   &::-webkit-scrollbar-track {

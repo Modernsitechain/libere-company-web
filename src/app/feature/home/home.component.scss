@@ -1,0 +1,6 @@
+@use "includes" as i;
+:host{
+    @include i.flex-column(center, center);
+    width: 100%;
+    height: fit-content;
+}
