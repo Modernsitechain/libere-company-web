@@ -9,7 +9,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class HeroFullVideoComponent {
-  public videoSource = input<string>('/images/hero/example-video.mp4');
+  public videoSource = input<string>('assets/images/hero/example-video.mp4');
   public overlay = input<boolean>(false);
   public overlayColor = input<string>('rgba(0, 0, 0, 0.5)');
   public overlayOpacity = input<number>(0.5);

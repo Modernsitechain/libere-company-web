@@ -4,7 +4,7 @@
     [style.transform]="'translateX(-' + currentSlide() * 100 + '%)'">
     @for (image of images(); track $index) {
       <div class="carousel-slide">
-        <img src="/images/hero/hero-image-1.jpeg" alt="image" />
+        <img [src]="image" alt="image" />
       </div>
     }
   </div>
