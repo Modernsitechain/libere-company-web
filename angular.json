@@ -19,6 +19,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
+            "aot": true,
             "outputPath": "dist/averos-company-website",
             "index": "src/index.html",
             "browser": "src/main.ts",
