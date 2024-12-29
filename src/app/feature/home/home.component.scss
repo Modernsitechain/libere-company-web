@@ -85,32 +85,21 @@
   }
 }
 
+.mobile-services-buttons{
+  margin-top: 1rem;
+  @include i.flex();
+  gap: .5rem;
 
-
-.main-content {
-  @include i.flex-column(center, center);
-  gap: 1.5rem;
-
-  .text {
-    @include i.flex-column(center, center);
-    h1 {
-      font-size: 4.5rem;
-      text-align: center;
-      font-weight: bold;
-      color: white;
-      line-height: 5rem;
-    }
-
-    p {
-      font-size: 1rem;
-      width: 60%;
-      text-align: center;
-      color: white;
-    }
-  }
-
-  .content-button {
-    @include i.flex();
-    gap: 0.625rem;
+  button{
+    background-color: rgba(white, 30%);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    color: white;
+    cursor: pointer;
+    padding: .625rem;
+    z-index: 10;
+    border-radius: i.border-radius('full');
+    
+    @include i.flex(center, center);
   }
 }

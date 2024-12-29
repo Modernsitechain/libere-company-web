@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { ServicesListEnum } from '@core/enums';
-import { HeroFullComponent } from '@shared/components';
+import { HeroFullComponent, IconComponent } from '@shared/components';
 import { HeroFullVideoComponent } from '@shared/components/hero/hero-full-video/hero-full-video.component';
 import { LabelComponent } from '@shared/components/label/label.component';
 import { ButtonDirective } from '@shared/directives';
@@ -19,7 +19,8 @@ interface ServiceInterface {
     ButtonDirective,
     HeroFullVideoComponent,
     LabelComponent,
-    HeroFullComponent
+    HeroFullComponent,
+    IconComponent
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
@@ -79,5 +80,29 @@ export class HomeComponent {
     }
 
     return data;
+  }
+
+  public previous(): void{
+    if(this.serviceActive() === ServicesListEnum.FAMILY){
+      this.serviceActive.set(ServicesListEnum.GRADUATION);
+    }else if(this.serviceActive() === ServicesListEnum.GRADUATION){
+      this.serviceActive.set(ServicesListEnum.BIRTHDAY);
+    }else if(this.serviceActive() === ServicesListEnum.BIRTHDAY){
+      this.serviceActive.set(ServicesListEnum.WEDDING);
+    }else{
+      this.serviceActive.set(ServicesListEnum.FAMILY);
+    }
+  }
+
+  public next(): void{
+    if(this.serviceActive() === ServicesListEnum.WEDDING){
+      this.serviceActive.set(ServicesListEnum.BIRTHDAY);
+    }else if(this.serviceActive() === ServicesListEnum.BIRTHDAY){
+      this.serviceActive.set(ServicesListEnum.GRADUATION);
+    }else if(this.serviceActive() === ServicesListEnum.GRADUATION){
+      this.serviceActive.set(ServicesListEnum.FAMILY);
+    }else{
+      this.serviceActive.set(ServicesListEnum.WEDDING);
+    }
   }
 }
