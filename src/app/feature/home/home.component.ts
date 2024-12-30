@@ -6,7 +6,6 @@ import {
 } from '@angular/core';
 import { ServicesListEnum } from '@core/enums';
 import { HeroFullComponent, IconComponent } from '@shared/components';
-import { HeroFullVideoComponent } from '@shared/components/hero/hero-full-video/hero-full-video.component';
 import { LabelComponent } from '@shared/components/label/label.component';
 import { ButtonDirective } from '@shared/directives';
 
@@ -22,7 +21,6 @@ interface ServiceInterface {
   standalone: true,
   imports: [
     ButtonDirective,
-    HeroFullVideoComponent,
     LabelComponent,
     HeroFullComponent,
     IconComponent

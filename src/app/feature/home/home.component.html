@@ -1,8 +1,6 @@
 <!-- <app-hero-full [images]="imagesList"></app-hero-full> -->
 
-<app-hero-full-video 
-[videoSource]="getService(this.serviceActive())?.videoSource || ''"
-[overlay]="true">
+<section class="section-service">
   <div class="hero-content">
     <div class="left">
       <ul class="service">
@@ -11,8 +9,7 @@
           <li
             class="service__item"
             [class.active]="serviceActive() === service.value"
-            (click)="setServiceActive(service.value)"
-            >
+            (click)="setServiceActive(service.value)">
             <p>
               {{ service.label }}
             </p>
@@ -22,10 +19,10 @@
     </div>
 
     <div class="right">
+      <div class="overlay"></div>
       <div class="services-desc">
-
         <h2 class="mobile-services-title">Our Services</h2>
-       
+
         <h3>
           {{ getService(this.serviceActive())?.label }}
         </h3>
@@ -33,15 +30,12 @@
           {{ getService(this.serviceActive())?.desc }}
         </p>
 
-        
-
-
         <div class="mobile-services-buttons">
           <button class="prev" type="button" (click)="previous()">
             <app-icon name="saxArrowLeftOutline" />
           </button>
           <p class="page-counter">
-            <span>{{serviceNumber()}} </span>
+            <span>{{ serviceNumber() }} </span>
             / 4
           </p>
           <button class="next" type="button" (click)="next()">
@@ -50,25 +44,25 @@
         </div>
 
         <div class="services-desc__buttons">
-          <button appButton [size]="'sm'">
-            <app-label icon="saxImageOutline"
-              >Explore More</app-label
-            >
+          <button appButton="link" [size]="'sm'" class="price-list-button">
+            <app-label icon="saxBook1Outline">Price List</app-label>
           </button>
-          <button appButton="blur" [size]="'sm'">
-            <app-label icon="saxBook1Outline"
-              >Price List</app-label
-            >
+          <button appButton [size]="'sm'">
+            <app-label icon="saxImageOutline">Explore More</app-label>
           </button>
         </div>
-
+      </div>
+      <div class="logo">
+        <div class="logo-wrap">
+          <img src="assets/images/logos/averos-black.png" alt="Averos Logo" />
+        </div>
       </div>
     </div>
 
-    <div class="logo">  
-      <div class="logo-wrap">
-        <img src="assets/images/logos/averos-white.png" alt="Averos Logo">
-      </div>
-    </div>
   </div>
-</app-hero-full-video>
+</section>
+
+<!-- <app-hero-full-video
+  [videoSource]="getService(this.serviceActive())?.videoSource || ''"
+  [overlay]="true">
+</app-hero-full-video> -->
