@@ -1,0 +1,69 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  HostListener,
+  signal
+} from '@angular/core';
+import { MenuInterface } from '@core/interfaces';
+import { TranslateModule } from '@ngx-translate/core';
+import { FooterComponent, IconComponent } from '@shared/components';
+
+@Component({
+  selector: 'app-main-layout',
+  standalone: true,
+  imports: [TranslateModule, IconComponent, FooterComponent],
+  templateUrl: './main-layout.component.html',
+  styleUrl: './main-layout.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
+})
+export class MainLayoutComponent {
+  public menus: MenuInterface[] = [
+    {
+      label: 'text.menu.gallery',
+      url: '/gallery'
+    },
+    {
+      label: 'text.menu.price-list',
+      url: '/price-list'
+    },
+    {
+      label: 'text.menu.special-offer',
+      url: '/special-offer'
+    },
+    {
+      label: 'text.menu.faq',
+      url: '/faq'
+    },
+    {
+      label: 'text.menu.about-us',
+      url: '/about-us'
+    }
+  ];
+
+  public showNavbar = signal<boolean>(true);
+  private prevScrollPos = window.scrollY;
+  private hideThreshold = 300;
+
+  @HostListener('window:scroll', [])
+  onScroll() {
+    const currentScrollPos = window.scrollY;
+
+    if (currentScrollPos <= this.hideThreshold) {
+      this.showNavbar.set(true);
+    } else {
+      if (this.prevScrollPos > currentScrollPos) {
+        this.showNavbar.set(true);
+      } else {
+        this.showNavbar.set(false);
+      }
+    }
+    this.prevScrollPos = currentScrollPos;
+  }
+
+  public isMenuOpen = signal<boolean>(false);
+
+  public toggleMenu(){
+    this.isMenuOpen.set(!this.isMenuOpen());
+  }
+
+}

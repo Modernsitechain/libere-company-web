@@ -1,0 +1,109 @@
+@use 'includes' as i;
+@use 'themes' as t;
+
+:host {
+  @include i.flex-column();
+  width: 100%;
+  height: fit-content;
+
+  position: relative;
+}
+
+nav {
+  @include i.shadow();
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: fit-content;
+  background-color: white;
+  padding: 1.5rem 4rem;
+
+  z-index: 100;
+
+  @include i.flex(center, space-between);
+
+  transition: transform 0.3s ease-in-out;
+  transform: translateY(-100%);
+
+  &.visible {
+    transform: translateY(0);
+  }
+
+  .logo {
+    &__wrapper {
+      width: auto;
+      height: 1.5rem;
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+    }
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .menu {
+    @include i.flex();
+    gap: 1rem;
+
+    &__item {
+      a {
+        @include t.text-sm(medium);
+        color: black;
+        text-transform: uppercase;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+
+    &.active {
+      position: absolute;
+
+      @include i.flex-column();
+      top: 100%;
+      right: 0;
+      background-color: white;
+      width: 100%;
+      padding: 2rem;
+      gap: 1.5rem;
+    }
+  }
+}
+
+.section-footer {
+  @include i.flex(center, center);
+  width: 100%;
+  height: fit-content;
+  background-color: white;
+}
+
+@include i.breakpoint-down('xs') {
+  nav {
+    padding: 1rem 2rem;
+
+    .logo {
+      &__wrapper {
+        height: 1.2rem;
+      }
+    }
+
+    .menu {
+      display: none;
+    }
+    .menu-toggle {
+      display: block;
+      background-color: transparent;
+      app-icon {
+        @include i.flex(center, center);
+        color: black;
+        font-size: 2rem;
+      }
+    }
+  }
+}
