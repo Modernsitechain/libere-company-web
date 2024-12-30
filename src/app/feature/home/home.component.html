@@ -1,4 +1,4 @@
-<app-hero-full [images]="imagesList"></app-hero-full>
+<!-- <app-hero-full [images]="imagesList"></app-hero-full> -->
 
 <app-hero-full-video 
 [videoSource]="getService(this.serviceActive())?.videoSource || ''"
@@ -23,26 +23,15 @@
 
     <div class="right">
       <div class="services-desc">
+
+        <h2 class="mobile-services-title">Our Services</h2>
+       
         <h3>
           {{ getService(this.serviceActive())?.label }}
         </h3>
         <p>
           {{ getService(this.serviceActive())?.desc }}
         </p>
-
-        <div class="services-desc__buttons">
-          <button appButton="blur" [size]="'sm'">
-            <app-label icon="saxBook1Outline"
-              >Price List</app-label
-            >
-          </button>
-          <button appButton [size]="'sm'">
-            <app-label icon="saxImageOutline"
-              >Explore More</app-label
-            >
-          </button>
-        </div>
-
         <div class="mobile-services-buttons">
           <button class="prev" type="button" (click)="previous()">
             <app-icon name="saxArrowLeftOutline" />
@@ -51,25 +40,27 @@
             <app-icon name="saxArrowRight1Outline" />
           </button>
         </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- <div class="main-content">
-        <div class="text">
-          <h1>Averos Photo</h1>
-          <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae vel
-            ex tempora alias corrupti obcaecati eum ipsum odio, qui ipsam.
-          </p>
-        </div>
-    
-        <div class="content-button">
-          <button appButton="blur">
-            <app-label icon="saxArrowRight1Outline" iconPosition="right"
-              >Book Now</app-label
+        <div class="services-desc__buttons">
+          <button appButton [size]="'sm'">
+            <app-label icon="saxImageOutline"
+              >Explore More</app-label
+            >
+          </button>
+          <button appButton="blur" [size]="'sm'">
+            <app-label icon="saxBook1Outline"
+              >Price List</app-label
             >
           </button>
         </div>
-      </div> -->
+
+      </div>
+    </div>
+
+    <div class="logo">  
+      <div class="logo-wrap">
+        <img src="assets/images/logos/averos-white.png" alt="Averos Logo">
+      </div>
+    </div>
+  </div>
 </app-hero-full-video>

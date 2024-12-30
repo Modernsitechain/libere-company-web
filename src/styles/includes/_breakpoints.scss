@@ -1,11 +1,15 @@
-@use "sass:map";
+@use 'sass:map';
 
 $default-breakpoint-up: 'lg';
 $default-breakpoint-down: 'md';
 
 $breakpoints: (
-  'xs': (
+  'xxs': (
     min: 0px,
+    max: 375px
+  ),
+  'xs': (
+    min: 375px,
     max: 575px
   ),
   'sm': (
