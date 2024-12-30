@@ -6,12 +6,12 @@ import {
 } from '@angular/core';
 import { MenuInterface } from '@core/interfaces';
 import { TranslateModule } from '@ngx-translate/core';
-import { IconComponent } from '@shared/components';
+import { FooterComponent, IconComponent } from '@shared/components';
 
 @Component({
   selector: 'app-main-layout',
   standalone: true,
-  imports: [TranslateModule, IconComponent],
+  imports: [TranslateModule, IconComponent, FooterComponent],
   templateUrl: './main-layout.component.html',
   styleUrl: './main-layout.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

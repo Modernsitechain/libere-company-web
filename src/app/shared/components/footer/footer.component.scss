@@ -1,0 +1,118 @@
+@use 'includes' as i;
+@use 'themes' as t;
+:host {
+  @include i.flex-column();
+  width: 100%;
+  height: 100%;
+}
+
+.section-menu {
+  width: 100%;
+  height: 100%;
+
+  padding: 2rem 4rem;
+
+  @include i.flex();
+  gap: 1rem;
+
+  &__company {
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(black, 0.5);
+    border-radius: i.border-radius('lg');
+    padding: 4rem 0;
+
+    @include i.flex-column(center, center);
+    gap: 0.825rem;
+
+    .logo-wrapper {
+      width: 8rem;
+      height: auto;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+    }
+
+    p {
+      width: 50%;
+      @include t.text-md();
+      font-family: 'Quicksand';
+      text-align: center;
+      color: black;
+    }
+  }
+}
+
+.section-copyright {
+  width: 100%;
+  height: fit-content;
+
+  @include i.flex(center, space-between);
+
+  padding: 0 4rem 2.5rem 4rem;
+
+  span {
+    @include t.text-sm();
+    color: black;
+  }
+}
+
+.social-media {
+  @include i.flex(center, center);
+  gap: 1rem;
+
+  li {
+    a {
+      @include i.flex(center, center);
+      gap: 0.25rem;
+
+      app-icon {
+        @include i.flex(center, center);
+        @include t.text-md();
+        color: black;
+      }
+
+      span {
+        @include t.text-md();
+        color: black;
+        // font-size: 0.825rem;
+        text-transform: capitalize;
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+@include i.breakpoint-down('xs') {
+  .section-menu {
+    padding: 2rem;
+
+    &__company {
+      padding: 2rem 0;
+
+      .logo-wrapper {
+        width: 6rem;
+      }
+
+      p {
+        width: 90%;
+        @include t.text-sm();
+      }
+    }
+  }
+
+  .section-copyright {
+    @include i.flex-column(center, space-between);
+    padding: 0 2rem 1.5rem 2rem;
+    gap: 1rem;
+  }
+
+  .social-media {
+    @include i.flex-column(center, center);
+    gap: 0.5rem;
+  }
+}

@@ -79,17 +79,11 @@ nav {
 .section-footer {
   @include i.flex(center, center);
   width: 100%;
-  height: 50vh;
-  background-color: black;
+  height: fit-content;
+  background-color: white;
 }
 
-.delete-soon {
-  font-size: 3rem;
-  font-weight: bold;
-  color: white;
-}
-
-@include i.breakpoint-down('sm') {
+@include i.breakpoint-down('xs') {
   nav {
     padding: 1rem 2rem;
 
