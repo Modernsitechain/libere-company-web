@@ -68,6 +68,16 @@ export class HomeComponent {
     }
   ];
 
+  private intervalId: any;
+  private counterId: any;
+  private intervalDuration = 5000;
+
+  public timeLeft = signal<number>((this.intervalDuration - 1) / 1000);
+
+  constructor() {
+    this.startAutoSlide();
+  }
+
   public setServiceActive(service: ServicesListEnum): void {
     this.serviceActive.set(service);
   }
@@ -103,6 +113,35 @@ export class HomeComponent {
       this.serviceActive.set(ServicesListEnum.FAMILY);
     }else{
       this.serviceActive.set(ServicesListEnum.WEDDING);
+    }
+  }
+
+  private startAutoSlide() {
+    this.resetCounter();
+
+    this.intervalId = setInterval(() => {
+      this.next();
+      this.resetCounter();
+    }, this.intervalDuration);
+
+    this.counterId = setInterval(() => {
+      if (this.timeLeft() > 0) {
+        this.timeLeft.update((currentValue) => currentValue - 1);
+      }
+    }, 1000);
+  }
+
+  private resetCounter() {
+    this.timeLeft.set(this.intervalDuration/1000)
+  }
+
+  ngOnDestroy() {
+    if (this.intervalId) {
+      clearInterval(this.intervalId);
+    }
+    
+    if (this.counterId) {
+      clearInterval(this.counterId);
     }
   }
 }
