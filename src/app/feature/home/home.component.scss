@@ -157,6 +157,17 @@
   
       @include i.flex(center, center);
     }
+
+    .page-counter{
+      @include t.text-sm();
+      color: rgba(white, 0.8);
+      font-family: 'Quicksand';
+      font-weight: 600;
+      span{
+        font-weight: bold;
+        color: white;
+      }
+    }
   }
 }
 

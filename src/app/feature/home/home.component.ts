@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  signal
+} from '@angular/core';
 import { ServicesListEnum } from '@core/enums';
 import { HeroFullComponent, IconComponent } from '@shared/components';
 import { HeroFullVideoComponent } from '@shared/components/hero/hero-full-video/hero-full-video.component';
@@ -69,10 +74,20 @@ export class HomeComponent {
   ];
 
   private intervalId: any;
-  private counterId: any;
-  private intervalDuration = 5000;
+  private INTERVAL_DURATION = 5000;
 
-  public timeLeft = signal<number>((this.intervalDuration - 1) / 1000);
+  public serviceNumber = computed<number>(() => {
+    switch (this.serviceActive()) {
+      case ServicesListEnum.WEDDING:
+        return 1;
+      case ServicesListEnum.BIRTHDAY:
+        return 2;
+      case ServicesListEnum.GRADUATION:
+        return 3;
+      default:
+        return 4;
+    }
+  });
 
   constructor() {
     this.startAutoSlide();
@@ -92,56 +107,39 @@ export class HomeComponent {
     return data;
   }
 
-  public previous(): void{
-    if(this.serviceActive() === ServicesListEnum.FAMILY){
+  public previous(): void {
+    if (this.serviceActive() === ServicesListEnum.FAMILY) {
       this.serviceActive.set(ServicesListEnum.GRADUATION);
-    }else if(this.serviceActive() === ServicesListEnum.GRADUATION){
+    } else if (this.serviceActive() === ServicesListEnum.GRADUATION) {
       this.serviceActive.set(ServicesListEnum.BIRTHDAY);
-    }else if(this.serviceActive() === ServicesListEnum.BIRTHDAY){
+    } else if (this.serviceActive() === ServicesListEnum.BIRTHDAY) {
       this.serviceActive.set(ServicesListEnum.WEDDING);
-    }else{
+    } else {
       this.serviceActive.set(ServicesListEnum.FAMILY);
     }
   }
 
-  public next(): void{
-    if(this.serviceActive() === ServicesListEnum.WEDDING){
+  public next(): void {
+    if (this.serviceActive() === ServicesListEnum.WEDDING) {
       this.serviceActive.set(ServicesListEnum.BIRTHDAY);
-    }else if(this.serviceActive() === ServicesListEnum.BIRTHDAY){
+    } else if (this.serviceActive() === ServicesListEnum.BIRTHDAY) {
       this.serviceActive.set(ServicesListEnum.GRADUATION);
-    }else if(this.serviceActive() === ServicesListEnum.GRADUATION){
+    } else if (this.serviceActive() === ServicesListEnum.GRADUATION) {
       this.serviceActive.set(ServicesListEnum.FAMILY);
-    }else{
+    } else {
       this.serviceActive.set(ServicesListEnum.WEDDING);
     }
   }
 
   private startAutoSlide() {
-    this.resetCounter();
-
     this.intervalId = setInterval(() => {
       this.next();
-      this.resetCounter();
-    }, this.intervalDuration);
-
-    this.counterId = setInterval(() => {
-      if (this.timeLeft() > 0) {
-        this.timeLeft.update((currentValue) => currentValue - 1);
-      }
-    }, 1000);
-  }
-
-  private resetCounter() {
-    this.timeLeft.set(this.intervalDuration/1000)
+    }, this.INTERVAL_DURATION);
   }
 
   ngOnDestroy() {
     if (this.intervalId) {
       clearInterval(this.intervalId);
-    }
-    
-    if (this.counterId) {
-      clearInterval(this.counterId);
     }
   }
 }

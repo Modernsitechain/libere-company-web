@@ -32,10 +32,18 @@
         <p>
           {{ getService(this.serviceActive())?.desc }}
         </p>
+
+        
+
+
         <div class="mobile-services-buttons">
           <button class="prev" type="button" (click)="previous()">
             <app-icon name="saxArrowLeftOutline" />
           </button>
+          <p class="page-counter">
+            <span>{{serviceNumber()}} </span>
+            / 4
+          </p>
           <button class="next" type="button" (click)="next()">
             <app-icon name="saxArrowRight1Outline" />
           </button>
