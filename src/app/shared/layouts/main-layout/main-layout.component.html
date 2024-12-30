@@ -1,0 +1,21 @@
+<nav [class.visible]="showNavbar()">
+  <div class="logo">
+    <div class="logo__wrapper">
+      <img src="assets/images/logos/averos-white.png" alt="Averos Logo">
+    </div>
+  </div>
+
+  <ul class="menu">
+    @for (menu of menus; track $index) {
+      <li class="menu__item">
+        <a [href]="menu.url">{{menu.label}}</a>
+      </li>
+    }
+  </ul>
+</nav>
+
+<ng-content></ng-content>
+
+<section class="section-footer">
+  <span class="delete-soon">This is Footer!</span>
+</section>

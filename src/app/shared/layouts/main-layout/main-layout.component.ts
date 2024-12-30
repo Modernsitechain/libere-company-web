@@ -1,0 +1,60 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  HostListener,
+  signal
+} from '@angular/core';
+import { MenuInterface } from '@core/interfaces';
+
+@Component({
+  selector: 'app-main-layout',
+  standalone: true,
+  imports: [],
+  templateUrl: './main-layout.component.html',
+  styleUrl: './main-layout.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
+})
+export class MainLayoutComponent {
+  public menus: MenuInterface[] = [
+    {
+      label: 'Gallery',
+      url: '/gallery'
+    },
+    {
+      label: 'Pricelist',
+      url: '/price-list'
+    },
+    {
+      label: 'Special Offer',
+      url: '/special-offer'
+    },
+    {
+      label: 'F.A.Q',
+      url: '/faq'
+    },
+    {
+      label: 'About Us',
+      url: '/about-us'
+    }
+  ];
+
+  public showNavbar = signal<boolean>(true);
+  private prevScrollPos = window.scrollY;
+  private hideThreshold = 300;
+
+  @HostListener('window:scroll', [])
+  onScroll() {
+    const currentScrollPos = window.scrollY;
+
+    if (currentScrollPos <= this.hideThreshold) {
+      this.showNavbar.set(true);
+    } else {
+      if (this.prevScrollPos > currentScrollPos) {
+        this.showNavbar.set(true);
+      } else {
+        this.showNavbar.set(false);
+      }
+    }
+    this.prevScrollPos = currentScrollPos;
+  }
+}
