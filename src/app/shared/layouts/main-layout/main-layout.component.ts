@@ -6,11 +6,12 @@ import {
 } from '@angular/core';
 import { MenuInterface } from '@core/interfaces';
 import { TranslateModule } from '@ngx-translate/core';
+import { IconComponent } from '@shared/components';
 
 @Component({
   selector: 'app-main-layout',
   standalone: true,
-  imports: [TranslateModule],
+  imports: [TranslateModule, IconComponent],
   templateUrl: './main-layout.component.html',
   styleUrl: './main-layout.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -58,4 +59,11 @@ export class MainLayoutComponent {
     }
     this.prevScrollPos = currentScrollPos;
   }
+
+  public isMenuOpen = signal<boolean>(false);
+
+  public toggleMenu(){
+    this.isMenuOpen.set(!this.isMenuOpen());
+  }
+
 }
