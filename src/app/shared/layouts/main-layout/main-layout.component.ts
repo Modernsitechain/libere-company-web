@@ -5,11 +5,12 @@ import {
   signal
 } from '@angular/core';
 import { MenuInterface } from '@core/interfaces';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-main-layout',
   standalone: true,
-  imports: [],
+  imports: [TranslateModule],
   templateUrl: './main-layout.component.html',
   styleUrl: './main-layout.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -17,23 +18,23 @@ import { MenuInterface } from '@core/interfaces';
 export class MainLayoutComponent {
   public menus: MenuInterface[] = [
     {
-      label: 'Gallery',
+      label: 'text.menu.gallery',
       url: '/gallery'
     },
     {
-      label: 'Pricelist',
+      label: 'text.menu.price-list',
       url: '/price-list'
     },
     {
-      label: 'Special Offer',
+      label: 'text.menu.special-offer',
       url: '/special-offer'
     },
     {
-      label: 'F.A.Q',
+      label: 'text.menu.faq',
       url: '/faq'
     },
     {
-      label: 'About Us',
+      label: 'text.menu.about-us',
       url: '/about-us'
     }
   ];

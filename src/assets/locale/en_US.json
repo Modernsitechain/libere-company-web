@@ -1,4 +1,31 @@
 {
+  "title": {
+    "our-services": "Our Services"
+  },
+
+  "desc":{
+    "wedding": "Capturing the special moments of your wedding day with professional and heartfelt attention, our wedding photography service provides comprehensive coverage from preparation to the final celebration. With top-quality photos, cinematic videos, and meticulous attention to detail, we ensure every beautiful memory of your big day is preserved in stunning visuals.",
+    "birthday": "Our birthday photography service captures the joy and excitement of your special day with vibrant and creative visuals. From candid moments to posed portraits, we ensure every laugh, smile, and memorable detail is beautifully preserved, making your celebration unforgettable.",
+    "graduation": "Celebrate your achievements with our graduation photography service, capturing the pride, joy, and excitement of this milestone moment. From individual portraits in your academic regalia to candid shots with loved ones, we create timeless memories of your success.",
+    "family": "Our family photography service brings your loved ones together in beautiful, heartfelt portraits. Whether it’s candid interactions or posed group shots, we capture the essence of your bond, creating cherished keepsakes that tell your family’s unique story."
+  },
+
+  "button": {
+    "price-list": "Price List",
+    "explore-more": "Explore More"
+  },
+  
+  "text":{
+    "menu.gallery": "Gallery",
+    "menu.price-list": "Price List",
+    "menu.special-offer": "Special Offer",
+    "menu.faq": "F.A.Q",
+    "menu.about-us": "About Us",
+    "wedding": "wedding",
+    "birthday": "birthday",
+    "graduation": "graduation",
+    "family": "family"
+  },
   "language":{
     "english": "English",
     "indonesia": "Bahasa"

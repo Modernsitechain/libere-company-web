@@ -4,14 +4,14 @@
   <div class="hero-content">
     <div class="left">
       <ul class="service">
-        <span>Our Services</span>
+        <span>{{ 'title.our-services' | translate }}</span>
         @for (service of services; track $index) {
           <li
             class="service__item"
             [class.active]="serviceActive() === service.value"
             (click)="setServiceActive(service.value)">
-            <p>
-              {{ service.label }}
+            <p class="text-capitalize">
+              {{ service.label | translate }}
             </p>
           </li>
         }
@@ -21,13 +21,15 @@
     <div class="right">
       <div class="overlay"></div>
       <div class="services-desc">
-        <h2 class="mobile-services-title">Our Services</h2>
+        <h2 class="mobile-services-title">
+          {{ 'title.our-services' | translate }}
+        </h2>
 
         <h3>
-          {{ getService(this.serviceActive())?.label }}
+          {{ getService(this.serviceActive())?.label || '' | translate }}
         </h3>
         <p>
-          {{ getService(this.serviceActive())?.desc }}
+          {{ getService(this.serviceActive())?.desc || '' | translate}}
         </p>
 
         <div class="mobile-services-buttons">
@@ -45,10 +47,10 @@
 
         <div class="services-desc__buttons">
           <button appButton="link" [size]="'sm'" class="price-list-button">
-            <app-label icon="saxBook1Outline">Price List</app-label>
+            <app-label icon="saxBook1Outline">{{'button.price-list' | translate}}</app-label>
           </button>
           <button appButton [size]="'sm'">
-            <app-label icon="saxImageOutline">Explore More</app-label>
+            <app-label icon="saxImageOutline">{{'button.explore-more' | translate}}</app-label>
           </button>
         </div>
       </div>
@@ -58,7 +60,6 @@
         </div>
       </div>
     </div>
-
   </div>
 </section>
 

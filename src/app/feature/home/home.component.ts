@@ -5,6 +5,7 @@ import {
   signal
 } from '@angular/core';
 import { ServicesListEnum } from '@core/enums';
+import { TranslateModule } from '@ngx-translate/core';
 import { HeroFullComponent, IconComponent } from '@shared/components';
 import { LabelComponent } from '@shared/components/label/label.component';
 import { ButtonDirective } from '@shared/directives';
@@ -20,6 +21,7 @@ interface ServiceInterface {
   selector: 'app-home',
   standalone: true,
   imports: [
+    TranslateModule,
     ButtonDirective,
     LabelComponent,
     HeroFullComponent,
@@ -42,30 +44,30 @@ export class HomeComponent {
 
   public services: ServiceInterface[] = [
     {
-      label: 'Wedding',
+      label: 'text.wedding',
       value: ServicesListEnum.WEDDING,
-      desc: 'Capturing the special moments of your wedding day with professional and heartfelt attention, our wedding photography service provides comprehensive coverage from preparation to the final celebration. With top-quality photos, cinematic videos, and meticulous attention to detail, we ensure every beautiful memory of your big day is preserved in stunning visuals.',
+      desc: 'desc.wedding',
       videoSource: 'assets/videos/service-wedding.mp4',
       url: '/'
     },
     {
-      label: 'Birthday',
+      label: 'text.birthday',
       value: ServicesListEnum.BIRTHDAY,
-      desc: 'Our birthday photography service captures the joy and excitement of your special day with vibrant and creative visuals. From candid moments to posed portraits, we ensure every laugh, smile, and memorable detail is beautifully preserved, making your celebration unforgettable.',
+      desc: 'desc.birthday',
       videoSource: 'assets/videos/service-birthday.mp4',
       url: '/'
     },
     {
-      label: 'Graduation',
+      label: 'text.graduation',
       value: ServicesListEnum.GRADUATION,
-      desc: 'Celebrate your achievements with our graduation photography service, capturing the pride, joy, and excitement of this milestone moment. From individual portraits in your academic regalia to candid shots with loved ones, we create timeless memories of your success.',
+      desc: 'desc.graduation',
       videoSource: 'assets/videos/service-graduation.mp4',
       url: '/'
     },
     {
-      label: 'Family',
+      label: 'text.family',
       value: ServicesListEnum.FAMILY,
-      desc: 'Our family photography service brings your loved ones together in beautiful, heartfelt portraits. Whether it’s candid interactions or posed group shots, we capture the essence of your bond, creating cherished keepsakes that tell your family’s unique story.',
+      desc: 'desc.family',
       videoSource: 'assets/videos/service-family.mp4',
       url: '/'
     }
