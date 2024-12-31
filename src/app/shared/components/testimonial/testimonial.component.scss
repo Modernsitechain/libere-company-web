@@ -1,0 +1,130 @@
+@use 'includes' as i;
+@use 'themes' as t;
+
+:host {
+  display: block;
+  background-color: white;
+  width: 100%;
+  height: fit-content;
+}
+
+section {
+  width: 100%;
+  height: 100%;
+  @include i.flex-column(center, center);
+  gap: 1.5rem;
+
+  padding: 5rem 4rem;
+}
+
+.header {
+  width: 100%;
+  @include i.flex-column(center, center);
+  gap: 0.5rem;
+
+  h2 {
+    font-size: 3rem;
+    font-weight: 600;
+    color: black;
+    text-align: center;
+  }
+
+  p {
+    font-size: 1rem;
+    width: 50%;
+    color: t.get-color('neutral', 600);
+    text-align: center;
+  }
+}
+
+.grid-item {
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(200px, 22rem));
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.card {
+  @include i.shadow();
+  @include i.flex-column(flex-start, flex-start);
+  width: 100%;
+  height: fit-content;
+  gap: 1rem;
+  background-color: white;
+  border-radius: i.border-radius('lg');
+  padding: 1rem;
+  text-align: center;
+
+  header {
+    @include i.flex();
+    width: 100%;
+
+    gap: 1rem;
+
+    .image-wrapper {
+      @include i.shadow();
+      min-width: 55px;
+      height: 55px;
+      border-radius: 100%;
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+    }
+
+    .name {
+      width: 100%;
+      @include i.flex-column();
+
+      text-transform: capitalize;
+      h5 {
+        @include t.text-sm(semibold);
+        line-height: 1rem;
+      }
+      span {
+        @include t.text-macro();
+        color: t.get-color('neutral', 600);
+      }
+    }
+  }
+
+  &__content {
+    text-align: left;
+    q {
+      @include t.text-sm();
+      color: t.get-color('neutral', 700);
+    }
+  }
+}
+
+@include i.breakpoint-down('xs') {
+  section {
+    padding: 3rem 1rem;
+  }
+
+  .header{
+    h2{
+      font-size: 2.25rem;
+    }
+
+    p{
+      width: 90%;
+    }
+  }
+
+  .content {
+    grid-template-columns: repeat(1, minmax(200px, 1fr));
+  }
+}

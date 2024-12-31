@@ -1,0 +1,29 @@
+<section>
+  <div class="header">
+    <h2>{{ 'title.what-people-say' | translate }}</h2>
+    <p>
+      {{ 'desc.testimonial' | translate }}
+    </p>
+  </div>
+  <div class="content">
+    @for (testimoni of testimonials; track $index) {
+      <div class="card">
+        <header>
+          <div class="image-wrapper">
+            <img [src]="testimoni.imageSource" [alt]="testimoni.name" />
+          </div>
+
+          <div class="name">
+            <h5>{{ testimoni.name }}</h5>
+            <span>{{ testimoni.title }}</span>
+          </div>
+        </header>
+        <div class="card__content">
+            <q>
+                {{ testimoni.message }}
+            </q>
+        </div>
+      </div>
+    }
+  </div>
+</section>
