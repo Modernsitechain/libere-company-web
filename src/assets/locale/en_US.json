@@ -15,9 +15,31 @@
     "price-list": "Find the perfect photography package to suit your needs and preserve your memories beautifully."
   },
 
+  "form": {
+    "fullname-label": "Full Name",
+    "fullname-placeholder": "Insert your full name",
+    "hear-us-label": "Where do you hear us?",
+    "hear-us-placeholder": "Choose answer",
+    "service-label": "Service",
+    "service-placeholder": "Choose service",
+    "email-label": "Email",
+    "email-placeholder": "Insert your email",
+    "search-placeholder": "Search"
+  },
+
   "button": {
     "price-list": "Price List",
-    "explore-more": "Explore More"
+    "explore-more": "Explore More",
+    "submit": "Submit"
+  },
+
+  "error-message": {
+    "required": "This input must be filled!",
+    "email": "Input has to be valid email!"
+  },
+
+  "info-message": {
+    "choose-up-to-3": "You can choose up to 3 specializations."
   },
 
   "text": {
@@ -33,8 +55,10 @@
     "wedding": "wedding",
     "birthday": "birthday",
     "graduation": "graduation",
-    "family": "family"
+    "family": "family",
+    "no-result": "No Result"
   },
+
   "language": {
     "english": "English",
     "indonesia": "Bahasa"

@@ -1,0 +1,42 @@
+<button
+  #button
+  [appDropdown]="dropdown"
+  (opened)="onOpen()"
+  (closed)="onClose()"
+  [offsetY]="8"
+  class="input-wrap"
+  [class.rounded-full]="roundedFull()"
+  type="button"
+  [class.has-icon]="icon"
+  [title]="selectedOption ? selectedOption.name : ''">
+  @if (icon) {
+    <app-icon [name]="icon" />
+  }
+
+  <p [class.truncate]="truncate()">
+    @if (selectedOption) {
+        {{ selectedOption.name }}
+    } @else {
+        {{ placeholder }}
+    }
+  </p>
+
+  <app-icon
+    [@chevronRotate]="panelState()"
+    name="saxArrowDown1Outline"
+    class="input-icon" />
+</button>
+
+<ng-template #dropdown>
+  <app-dropdown>
+    <app-select-panel
+      [filterable]="filter()"
+      [options]="options()"
+      [control]="control"
+      [multipleChoice]="false"
+      (select)="onSelect()"
+      [filterPlaceholder]="
+        'form.search-placeholder' | translate
+      "></app-select-panel>
+  </app-dropdown>
+</ng-template>

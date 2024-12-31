@@ -1,0 +1,42 @@
+@use "includes" as i;
+@use "themes" as t;
+
+:host {
+  @include i.flex-row();
+  gap: 0.5rem;
+  overflow: hidden;
+}
+
+app-icon {
+  min-width: 1rem;
+}
+
+app-label{
+  @include t.text-sm();
+}
+
+.radio-icon {
+  position: relative;
+  
+  min-width: 12px;
+  min-height: 12px;
+  border: 1px solid t.get-color("neutral", 600);
+  border-radius: 100%;
+  
+  .radio-choosed{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    min-width: 8px;
+    min-height: 8px;
+    background-color: t.get-color('primary');
+    border-radius: 100%;
+
+  }
+}
+
+.custom-checkbox{
+  @include i.checkbox();
+}

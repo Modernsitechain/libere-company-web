@@ -1,0 +1,49 @@
+@if (filterable()) {
+<header>
+  <app-input
+    [control]="queryControl"
+    [preventEnter]="true"
+    [placeholder]="filterPlaceholder()"
+    [autofocus]="true"
+    [icon]="filterIcon"
+    class="query-input"
+    size="sm"
+  >
+  </app-input>
+</header>
+}
+
+<main
+  appLazyload
+  (scrollEvent)="onScroll($event)"
+  [dataSource]="filteredOptions"
+  #main
+>
+  <ng-container *ngFor="let option of loadedOptions">
+    <button
+      type="button"
+      [title]="option.name"
+      class="option"
+      (click)="onSelect(option)"
+    >
+
+    @if(multipleChoice()){
+      <app-option-label
+        [option]="option"
+        [checkbox]="multipleChoice() === true"
+        [choosed]="multipleChoiceValues().includes(option.value)"
+      ></app-option-label>
+    }@else {
+      <app-option-label
+        [option]="option"
+        [radio]="multipleChoice() === false"
+        [choosed]="option.value === control.value"
+      ></app-option-label>
+    }
+    </button>
+  </ng-container>
+
+  <ng-container *ngIf="loadedOptions.length === 0">
+    <span class="no-result">{{'text.no-result' | translate}}</span>
+  </ng-container>
+</main>

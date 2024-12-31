@@ -8,6 +8,7 @@ import { I18nModule } from '@core/i18n/i18n.module';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { HttpClient, provideHttpClient } from '@angular/common/http';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, `/assets/locale/`, '.json');
@@ -21,6 +22,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     BrowserModule,
     AppRoutingModule,
     MainLayoutComponent,
+    BrowserAnimationsModule,
     I18nModule.forRoot(),
     TranslateModule.forRoot({
       loader: {
