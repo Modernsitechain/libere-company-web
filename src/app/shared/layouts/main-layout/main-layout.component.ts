@@ -42,7 +42,7 @@ export class MainLayoutComponent {
 
   public showNavbar = signal<boolean>(true);
   private prevScrollPos = window.scrollY;
-  private hideThreshold = 300;
+  private hideThreshold = 70;
 
   @HostListener('window:scroll', [])
   onScroll() {

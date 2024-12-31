@@ -1,0 +1,25 @@
+<app-base-section
+  [title]="'title.price-list' | translate"
+  [desc]="'desc.price-list' | translate">
+  <div class="pricelist-wrapper">
+    <img [src]="selectedPricelist().imageSource" alt="Pricelist" />
+    <button
+      class="carousel-button prev"
+      type="button"
+      (click)="prev()"
+      [disabled]="selectedIndex() === 0">
+      <app-icon name="saxArrowLeftOutline" />
+    </button>
+    <button
+      class="carousel-button next"
+      type="button"
+      (click)="next()"
+      [disabled]="selectedIndex() === pricelistImages.length - 1">
+      <app-icon name="saxArrowRight1Outline" />
+    </button>
+    <div class="page-counter">
+      <span>{{ selectedIndex() + 1 }}</span>
+      / {{ pricelistImages.length }}
+    </div>
+  </div>
+</app-base-section>

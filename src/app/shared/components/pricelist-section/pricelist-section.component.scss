@@ -1,0 +1,77 @@
+@use 'includes' as i;
+@use 'themes' as t;
+
+:host {
+  display: block;
+  background-color: white;
+  width: 100%;
+  height: fit-content;
+}
+
+.pricelist-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 35rem;
+  height: auto;
+  border-radius: i.border-radius('lg');
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+.carousel-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(black, 50%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: white;
+  cursor: pointer;
+  padding: .5rem;
+  z-index: 10;
+  border-radius: i.border-radius('full');
+
+  @include i.flex(center, center);
+
+  app-icon{
+    font-size: 1.25rem;
+  }
+
+  &:disabled {
+    display: none;
+  }
+
+  &.prev {
+    left: 1rem;
+  }
+
+  &.next {
+    right: 1rem;
+  }
+}
+
+.page-counter{
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(black, 50%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 4px;
+
+  @include t.text-macro(thin);
+  font-family: 'Quicksand';
+
+  span{
+    font-weight: bold;
+  }
+}
