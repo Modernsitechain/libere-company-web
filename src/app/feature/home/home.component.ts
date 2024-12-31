@@ -6,8 +6,7 @@ import {
 } from '@angular/core';
 import { ServicesListEnum } from '@core/enums';
 import { TranslateModule } from '@ngx-translate/core';
-import { HeroFullComponent, IconComponent } from '@shared/components';
-import { LabelComponent } from '@shared/components/label/label.component';
+import { HeroFullComponent, IconComponent, TestimonialComponent, LabelComponent } from '@shared/components';
 import { ButtonDirective } from '@shared/directives';
 
 interface ServiceInterface {
@@ -25,7 +24,8 @@ interface ServiceInterface {
     ButtonDirective,
     LabelComponent,
     HeroFullComponent,
-    IconComponent
+    IconComponent,
+    TestimonialComponent
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
