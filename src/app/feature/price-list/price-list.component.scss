@@ -1,0 +1,18 @@
+@use 'includes' as i;
+
+:host {
+  @include i.flex-column();
+  width: 100%;
+  height: fit-content;
+}
+
+.mt-28{
+  margin-top: 1.5rem !important;
+}
+
+
+@include i.breakpoint-down('xs'){
+  .mt-28{
+    margin-top: 3rem !important;
+  }
+}
