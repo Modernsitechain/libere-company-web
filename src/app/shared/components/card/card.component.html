@@ -1,0 +1,18 @@
+<div class="card">
+  <img [ngSrc]="thumbnailSource()" [alt]="title()" fill priority />
+
+  <div class="overlay"></div>
+
+  <div class="detail-section">
+    <div class="detail">
+      <h4 class="text-capitalize">{{ title() }}</h4>
+      <p>{{ description() }}</p>
+    </div>
+    <button appButton="blur" [size]="'sm'">
+      <app-label icon="saxArrowRight1Outline" iconPosition="right"
+        >Detail</app-label
+      >
+      <app-icon name="saxArrowRight1Outline"></app-icon>
+    </button>
+  </div>
+</div>

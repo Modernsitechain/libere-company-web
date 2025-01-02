@@ -4,17 +4,15 @@ import {
   effect,
   signal
 } from '@angular/core';
-import { Event } from '@angular/router';
 import { ServicesListEnum } from '@core/enums';
 import { OptionInterface } from '@core/interfaces';
 import { TranslateModule } from '@ngx-translate/core';
-import { BaseSectionComponent } from '@shared/components/base-section/base-section.component';
-import { ChipComponent } from '@shared/components/chip/chip.component';
+import { BaseSectionComponent, CardComponent, ChipComponent } from '@shared/components';
 
 @Component({
   selector: 'app-gallery',
   standalone: true,
-  imports: [BaseSectionComponent, TranslateModule, ChipComponent],
+  imports: [BaseSectionComponent, TranslateModule, ChipComponent, BaseSectionComponent, CardComponent],
   templateUrl: './gallery.component.html',
   styleUrl: './gallery.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

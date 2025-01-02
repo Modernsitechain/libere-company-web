@@ -1,12 +1,24 @@
 <app-base-section
   [title]="'title.gallery' | translate"
   [desc]="'desc.gallery' | translate">
-  <div class="filter-section">
-    @for (service of serviceTypeList; track $index) {
-      <app-chip
-      [isSelected]="isSelected(service.value)"
-      (click)="onClick(service.value)"
-      >{{ service.name }}</app-chip>
-    }
+  <div class="content">
+    <div class="filter-section">
+      @for (service of serviceTypeList; track $index) {
+        <app-chip
+        [isSelected]="isSelected(service.value)"
+        (click)="onClick(service.value)"
+        >{{ service.name }}</app-chip>
+      }
+    </div>
+    <ul class="list-image">
+      @for (item of [0,0,0,0,0,0,0,0,0]; track $index) {
+        <app-card
+        [thumbnailSource]="'assets/images/people/eva.jpg'"
+        [detailButton]="''"
+        [title]="'graduation'"
+        [description]="'Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis laboriosam iure dicta aliquam sunt vel'"
+        />
+      }
+    </ul>
   </div>
 </app-base-section>

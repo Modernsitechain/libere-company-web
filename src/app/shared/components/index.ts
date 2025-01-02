@@ -9,3 +9,6 @@ export * from './message/error-message/error-message.component';
 export * from './form'
 export * from './testimonial/testimonial.component';
 export * from './pricelist-section/pricelist-section.component';
+export * from './chip/chip.component';
+export * from './card/card.component';
+export * from './base-section/base-section.component';
