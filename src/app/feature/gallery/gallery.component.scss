@@ -1,0 +1,15 @@
+@use 'themes' as t;
+@use 'includes' as i;
+
+:host {
+  display: block;
+  margin-top: 2rem;
+  width: 100%;
+  height: fit-content;
+}
+
+@include i.breakpoint-down('xs') {
+  :host {
+    margin-top: 2.75rem;
+  }
+}

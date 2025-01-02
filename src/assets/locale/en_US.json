@@ -2,7 +2,8 @@
   "title": {
     "our-services": "Our Services",
     "what-people-say": "What People Say",
-    "price-list": "Price List"
+    "price-list": "Price List",
+    "gallery": "Gallery"
   },
 
   "desc": {
@@ -12,7 +13,8 @@
     "family": "Our family photography service brings your loved ones together in beautiful, heartfelt portraits. Whether it’s candid interactions or posed group shots, we capture the essence of your bond, creating cherished keepsakes that tell your family’s unique story.",
     "footer-company": "Lorem ipsum dolor sit, amet consectetur adipisicing elit. Voluptas praesentium eius laboriosam minus officia ea inventore sint cupiditate. Id dolores adipisci natus ut! Architecto rerum quibusdam facilis at! Quas, aperiam.",
     "testimonial": "Discover what our satisfied customers to say about their experiences with our products/services.",
-    "price-list": "Find the perfect photography package to suit your needs and preserve your memories beautifully."
+    "price-list": "Find the perfect photography package to suit your needs and preserve your memories beautifully.",
+    "gallery": "Discover my world through the lens moments, stories, and emotions captured in every shot."
   },
 
   "form": {
