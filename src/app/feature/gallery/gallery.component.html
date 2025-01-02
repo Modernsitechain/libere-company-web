@@ -11,12 +11,12 @@
       }
     </div>
     <ul class="list-image">
-      @for (item of [0,0,0,0,0,0,0,0,0]; track $index) {
+      @for (gallery of filteredGalleries(); track $index) {
         <app-card
-        [thumbnailSource]="'assets/images/people/eva.jpg'"
-        [detailButton]="''"
-        [title]="'graduation'"
-        [description]="'Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis laboriosam iure dicta aliquam sunt vel'"
+        [thumbnailSource]="gallery.thumbnailSource"
+        [detailButton]="gallery.buttonUrl"
+        [title]="gallery.title"
+        [description]="gallery.description"
         />
       }
     </ul>

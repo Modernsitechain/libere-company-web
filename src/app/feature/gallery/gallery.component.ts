@@ -1,11 +1,13 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   effect,
   signal
 } from '@angular/core';
+import { galleries } from '@core/datas';
 import { ServicesListEnum } from '@core/enums';
-import { OptionInterface } from '@core/interfaces';
+import { GalleryInterface, OptionInterface } from '@core/interfaces';
 import { TranslateModule } from '@ngx-translate/core';
 import { BaseSectionComponent, CardComponent, ChipComponent } from '@shared/components';
 
@@ -42,6 +44,14 @@ export class GalleryComponent {
   ];
 
   public selectedServiceType = signal<'all' | ServicesListEnum>('all');
+
+  public filteredGalleries = computed<GalleryInterface[]>(() => {
+    if(this.selectedServiceType() != 'all'){
+      return galleries.filter((gallery) => gallery.serviceType === this.selectedServiceType())
+    }
+
+    return galleries
+  })
 
   constructor(){
     effect(() => {

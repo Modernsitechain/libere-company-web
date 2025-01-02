@@ -32,7 +32,8 @@
   "button": {
     "price-list": "Price List",
     "explore-more": "Explore More",
-    "submit": "Submit"
+    "submit": "Submit",
+    "detail": "Detail"
   },
 
   "error-message": {
