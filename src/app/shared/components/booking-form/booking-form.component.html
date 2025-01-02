@@ -1,0 +1,43 @@
+<div class="form-title">
+  <h2>Booking Form!</h2>
+<div class="form-wrapper">
+<app-form [form]="form" (formSubmit)="submit()">
+    <div class="grid-1">
+      <app-form-field [label]="'form.fullname-label' | translate" [required]="true">
+        <app-input
+          [control]="form.controls.fullName"
+          type="date"
+          [placeholder]="'form.fullname-placeholder' | translate" />
+      </app-form-field>
+    </div>
+    <div class="grid-2 mt-6">
+      <app-form-field [label]="'form.hear-us-label' | translate" [required]="true">
+        <app-single-select-input
+          [control]="form.controls.hereUs"
+          [options]="hereUsOpt"
+          [placeholder]="'form.hear-us-placeholder' | translate"
+          [filter]="true" />
+      </app-form-field>
+
+      <app-form-field [label]="'form.service-label' | translate" [required]="true">
+        <app-single-select-input
+          [control]="form.controls.service"
+          [options]="serviceOpt"
+          [placeholder]="'form.service-placeholder' | translate"
+          [filter]="true" />
+      </app-form-field>
+    </div>
+
+    <div class="grid-1 mt-6">
+      <app-form-field [label]="'form.email-label' | translate" [required]="true">
+        <app-input
+          [control]="form.controls.email"
+          type="email"
+          [placeholder]="'form.email-placeholder' | translate" />
+      </app-form-field>
+    </div>
+    <button appButton [stretch]="true" type="submit" class="mt-12" [isDisabled]="form.invalid">
+      {{ 'button.submit' | translate }}
+    </button>
+</app-form>
+</div>

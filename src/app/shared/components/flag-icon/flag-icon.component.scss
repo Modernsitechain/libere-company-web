@@ -1,0 +1,35 @@
+@use 'includes' as i;
+
+@use "sass:map";
+
+$height: (
+  'md': 0.75rem,
+  'lg': 1.125rem
+);
+
+$width: (
+  'md': 1rem,
+  'lg': 1.5rem
+);
+
+:host {
+  display: block;
+  flex-shrink: 0;
+  width: map.get($width, 'md');
+  height: map.get($height, 'md');
+  overflow: hidden;
+  border-radius: i.border-radius('xs');
+
+  &.lg {
+    width: map.get($width, 'lg');
+    height: map.get($height, 'lg');
+    border-radius: i.border-radius('sm');
+  }
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}

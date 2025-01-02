@@ -2,6 +2,10 @@ export * from './footer/footer.component';
 export * from './hero/index';
 export * from './icon/icon.component';
 export * from './label/label.component';
-
+export * from './booking-form/booking-form.component';
+export * from './option-label/option-label.component';
+export * from './message/info-message/info-message.component';
+export * from './message/error-message/error-message.component';
+export * from './form'
 export * from './testimonial/testimonial.component';
 export * from './pricelist-section/pricelist-section.component';

@@ -1,0 +1,17 @@
+@if (label()) {
+<label class="text-capitalize">
+  {{ label() }}
+  @if(required()){
+  <span>*</span>
+  }
+</label>
+}
+
+<ng-content/>
+
+<section class="message">  
+  @if (infoText()) {
+    <app-info-message [message]="infoText()" />
+  }
+</section>
+
