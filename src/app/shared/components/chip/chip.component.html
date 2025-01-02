@@ -1,1 +1,7 @@
-<p>chip works!</p>
+<button
+  (click)="onClick()"
+  type="button"
+  [class.solid]="isSelected()"
+  [class.outline]="!isSelected()">
+  <ng-content></ng-content>
+</button>

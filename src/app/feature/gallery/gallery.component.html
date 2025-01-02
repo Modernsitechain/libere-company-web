@@ -1,6 +1,12 @@
 <app-base-section
-[title]="'title.gallery' | translate"
-[desc]="'desc.gallery' | translate"
->
-
+  [title]="'title.gallery' | translate"
+  [desc]="'desc.gallery' | translate">
+  <div class="filter-section">
+    @for (service of serviceTypeList; track $index) {
+      <app-chip
+      [isSelected]="isSelected(service.value)"
+      (click)="onClick(service.value)"
+      >{{ service.name }}</app-chip>
+    }
+  </div>
 </app-base-section>

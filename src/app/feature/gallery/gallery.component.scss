@@ -8,8 +8,20 @@
   height: fit-content;
 }
 
+.filter-section {
+  margin-top: -1rem;
+  @include i.flex-row(center, center);
+  gap: 0.5rem;
+  max-width: 40vw;
+  flex-wrap: wrap;
+}
+
 @include i.breakpoint-down('xs') {
   :host {
     margin-top: 2.75rem;
+  }
+
+  .filter-section {
+    max-width: 70vw;
   }
 }
