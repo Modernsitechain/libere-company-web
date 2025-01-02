@@ -71,8 +71,9 @@ section {
 
     .image-wrapper {
       @include i.shadow();
-      min-width: 55px;
-      height: 55px;
+      max-width: 55px;
+      max-height: 55px;
+      
       border-radius: 100%;
       overflow: hidden;
 
