@@ -31,11 +31,10 @@ nav {
 
   .logo {
     &__wrapper {
+      position: relative;
       width: 6.6rem;
-      height: auto;
+      height: 2rem;
       img {
-        width: 100%;
-        height: 100%;
         object-fit: contain;
         object-position: left;
       }
@@ -90,7 +89,6 @@ nav {
     .logo {
       &__wrapper {
         width: 6rem;
-        height: auto;
       }
     }
 

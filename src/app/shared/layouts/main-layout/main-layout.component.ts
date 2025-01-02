@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -11,7 +12,7 @@ import { FooterComponent, IconComponent } from '@shared/components';
 @Component({
   selector: 'app-main-layout',
   standalone: true,
-  imports: [TranslateModule, IconComponent, FooterComponent],
+  imports: [TranslateModule, IconComponent, FooterComponent, NgOptimizedImage],
   templateUrl: './main-layout.component.html',
   styleUrl: './main-layout.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

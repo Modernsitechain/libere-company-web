@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 
@@ -10,7 +11,7 @@ interface TestimonialInterface {
 @Component({
   selector: 'app-testimonial',
   standalone: true,
-  imports: [TranslateModule],
+  imports: [TranslateModule, NgOptimizedImage],
   templateUrl: './testimonial.component.html',
   styleUrl: './testimonial.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
