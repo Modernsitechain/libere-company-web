@@ -1,0 +1,24 @@
+<app-base-section
+  [title]="'title.gallery' | translate"
+  [desc]="'desc.gallery' | translate">
+  <div class="content">
+    <div class="filter-section">
+      @for (service of serviceTypeList; track $index) {
+        <app-chip
+        [isSelected]="isSelected(service.value)"
+        (click)="onClick(service.value)"
+        >{{ service.name }}</app-chip>
+      }
+    </div>
+    <ul class="list-image">
+      @for (gallery of filteredGalleries(); track $index) {
+        <app-card
+        [thumbnailSource]="gallery.thumbnailSource"
+        [detailButton]="gallery.buttonUrl"
+        [title]="gallery.title"
+        [description]="gallery.description"
+        />
+      }
+    </ul>
+  </div>
+</app-base-section>
