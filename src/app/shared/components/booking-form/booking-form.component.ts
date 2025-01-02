@@ -10,6 +10,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { ButtonDirective } from '@shared/directives';
 import { FormComponent, FormFieldComponent } from '../form';
 import { hereUsOption, serviceOptions } from '@core/datas';
+import { CommonModule } from '@angular/common';
 
 
 @Component({
@@ -21,13 +22,15 @@ import { hereUsOption, serviceOptions } from '@core/datas';
     TranslateModule,
     ButtonDirective,
     FormComponent,
-    FormFieldComponent
+    FormFieldComponent,
+    CommonModule
   ],
   templateUrl: './booking-form.component.html',
   styleUrl: './booking-form.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class BookingFormComponent extends FormBase<Booking.Form, unknown> {
+
   public serviceOpt = serviceOptions;
   public hereUsOpt = hereUsOption;
   
