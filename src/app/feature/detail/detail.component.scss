@@ -1,0 +1,41 @@
+@use 'includes' as i;
+@use 'themes' as t;
+
+:host {
+  @include i.flex-column();
+  width: 100%;
+  height: fit-content;
+  margin-top: 10rem;
+}
+
+header {
+  @include i.flex(center, space-between);
+  padding: 0 4rem;
+  width: 100%;
+  height: 100%;
+
+  .left {
+    @include i.flex-column(flex-start, flex-start);
+    width: 60vw;
+    height: 100%;
+    gap: 0.4rem;
+  }
+
+  .right {
+    @include i.flex-column(flex-end, flex-start);
+    width: 40vw;
+    height: 100%;
+  }
+}
+
+.left {
+  h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    text-transform: capitalize;
+  }
+
+  p {
+    color: rgba(black, 0.5);
+  }
+}
