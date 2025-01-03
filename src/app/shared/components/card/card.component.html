@@ -8,7 +8,7 @@
       <h4 class="text-capitalize">{{ title() }}</h4>
       <p>{{ description() }}</p>
     </div>
-    <button appButton="blur" [size]="'sm'">
+    <button appButton="blur" [size]="'sm'" type="button" (click)="goDetail()">
       <app-label icon="saxArrowRight1Outline" iconPosition="right">{{
         'button.detail' | translate
       }}</app-label>

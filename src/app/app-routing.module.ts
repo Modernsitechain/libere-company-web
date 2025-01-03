@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { DetailComponent } from '@feature/detail/detail.component';
 import { GalleryComponent } from '@feature/gallery/gallery.component';
 import { HomeComponent } from '@feature/home/home.component';
 import { PriceListComponent } from '@feature/price-list/price-list.component';
@@ -14,17 +15,21 @@ const routes: Routes = [
     loadComponent: () => GalleryComponent
   },
   {
+    path: 'detail/:id',
+    loadComponent: () => DetailComponent
+  },
+  {
     path: 'price-list',
     loadComponent: () => PriceListComponent
   },
   {
     path: '',
     pathMatch: 'full',
-    redirectTo: 'gallery',
+    redirectTo: 'home',
   },
   {
     path: '**',
-    redirectTo: 'gallery',
+    redirectTo: 'home',
   },
 ];
 
