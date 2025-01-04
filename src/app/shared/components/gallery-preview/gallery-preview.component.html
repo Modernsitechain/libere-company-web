@@ -1,0 +1,36 @@
+<header>
+  <div class="text">
+    <h2>{{ 'title.gallery' | translate }}</h2>
+    <p>
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni facere
+      animi molestias est eveniet.
+    </p>
+  </div>
+  <div class="button">
+    <button appButton="text" [size]="'sm'" (click)="loadMore()">
+      <app-label icon="saxArrowRight1Outline" [iconPosition]="'right'">
+        {{ 'button.load-more' | translate }}
+      </app-label>
+    </button>
+  </div>
+</header>
+
+<div class="content">
+  @for (gallery of filteredGalleries(); track $index) {
+    <app-card
+        [thumbnailSource]="gallery.thumbnailSource"
+        [overlay]="true"
+        [detailUrl]="'/detail/'+gallery.id"
+        [title]="gallery.title"
+        [description]="gallery.description"
+        />
+  }
+</div>
+
+<div class="mobile-load-more-button">
+  <button appButton="text" [size]="'sm'" (click)="loadMore()">
+    <app-label icon="saxArrowRight1Outline" [iconPosition]="'right'">
+      {{ 'button.load-more' | translate }}
+    </app-label>
+  </button>
+</div>

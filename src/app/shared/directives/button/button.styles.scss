@@ -12,6 +12,7 @@ $button-sizes: (
 @function button-size($size) {
   @return map.get($button-sizes, $size);
 }
+
 .button {
   @include i.flex(center, center, true);
   cursor: pointer;
@@ -172,8 +173,8 @@ $button-sizes: (
 
   &:hover,
   &.btn-clicked {
-    background-color: t.get-color("primary", 50);
-    border-color: t.get-color("primary", 50);
+    background-color: t.get-color("neutral", 200);
+    border-color: t.get-color("neutral", 200);
   }
 
   &:disabled {
@@ -190,7 +191,7 @@ $button-sizes: (
 
   &:hover,
   &.btn-clicked {
-    color: t.$core-accent-1;
+    color: t.get-color('neutral', 700);
   }
 
   &:disabled {

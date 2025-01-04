@@ -1,0 +1,90 @@
+@use 'includes' as i;
+@use 'themes' as t;
+
+:host {
+  @include i.flex-column(center, center);
+  width: 100%;
+  height: fit-content;
+  margin: 4rem 0;
+  gap: 1.5rem;
+}
+
+header {
+  width: 100%;
+  @include i.flex-row(center, space-between);
+
+  padding: 0 5rem;
+
+  .text {
+    width: 60%;
+    @include i.flex-column();
+    gap: 0.5rem;
+    h2 {
+      font-size: 2.5rem;
+      font-weight: 500;
+      color: black;
+    }
+
+    p {
+      width: 70%;
+      color: rgba(black, 0.7);
+    }
+  }
+}
+
+.content {
+  width: 100%;
+  @include i.flex-row(center, space-between);
+  padding: 0 5rem;
+  gap: 1rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  overflow: auto;
+}
+
+.content::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-load-more-button{
+  display: none;
+}
+
+@include i.breakpoint-down('xs') {
+
+  :host{
+    margin: 2rem 0;
+  }
+  header {
+    @include i.flex-column(flex-start, flex-start);
+    padding: 0 2rem;
+
+    .text {
+      width: 100%;
+      gap: 0;
+
+      h2 {
+        font-size: 2rem;
+      }
+
+      p {
+        width: 100%;
+      }
+    }
+
+    button {
+      display: none;
+    }
+  }
+
+  .content{
+    width: 100%;
+    @include i.flex-column(center, center);
+    padding: 0;
+  }
+
+  .mobile-load-more-button{
+    display: block;
+  }
+}

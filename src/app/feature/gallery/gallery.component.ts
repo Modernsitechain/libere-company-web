@@ -9,12 +9,22 @@ import { galleries } from '@core/datas';
 import { ServicesListEnum } from '@core/enums';
 import { GalleryInterface, OptionInterface } from '@core/interfaces';
 import { TranslateModule } from '@ngx-translate/core';
-import { BaseSectionComponent, CardComponent, ChipComponent } from '@shared/components';
+import {
+  BaseSectionComponent,
+  CardComponent,
+  ChipComponent,
+} from '@shared/components';
 
 @Component({
   selector: 'app-gallery',
   standalone: true,
-  imports: [BaseSectionComponent, TranslateModule, ChipComponent, BaseSectionComponent, CardComponent],
+  imports: [
+    BaseSectionComponent,
+    TranslateModule,
+    ChipComponent,
+    BaseSectionComponent,
+    CardComponent
+  ],
   templateUrl: './gallery.component.html',
   styleUrl: './gallery.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -46,20 +56,22 @@ export class GalleryComponent {
   public selectedServiceType = signal<'all' | ServicesListEnum>('all');
 
   public filteredGalleries = computed<GalleryInterface[]>(() => {
-    if(this.selectedServiceType() != 'all'){
-      return galleries.filter((gallery) => gallery.serviceType === this.selectedServiceType())
+    if (this.selectedServiceType() != 'all') {
+      return galleries.filter(
+        (gallery) => gallery.serviceType === this.selectedServiceType()
+      );
     }
 
-    return this.shuffleArray(galleries)
-  })
+    return this.shuffleArray(galleries);
+  });
 
-  constructor(){
+  constructor() {
     effect(() => {
-      console.log('Type => ', this.selectedServiceType())
-    })
+      console.log('Type => ', this.selectedServiceType());
+    });
   }
-  
-  public onClick(selectedData: ServicesListEnum | 'all'):void {
+
+  public onClick(selectedData: ServicesListEnum | 'all'): void {
     this.selectedServiceType.set(selectedData);
   }
 
