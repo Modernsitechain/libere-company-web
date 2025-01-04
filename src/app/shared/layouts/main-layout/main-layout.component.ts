@@ -22,6 +22,8 @@ import { FooterComponent, IconComponent, LabelComponent } from '@shared/componen
 export class MainLayoutComponent {
   private router = inject(Router);
 
+  public isButtonHide = signal<boolean>(false);
+
   public menus: MenuInterface[] = [
     {
       label: 'text.menu.special-offer',
@@ -86,6 +88,6 @@ export class MainLayoutComponent {
   }
 
   public closeGetPriceList(){
-
+    this.isButtonHide.set(!this.isButtonHide())
   }
 }
