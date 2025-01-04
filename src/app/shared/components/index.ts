@@ -12,3 +12,4 @@ export * from './pricelist-section/pricelist-section.component';
 export * from './chip/chip.component';
 export * from './card/card.component';
 export * from './base-section/base-section.component';
+export * from './gallery-preview/gallery-preview.component';
