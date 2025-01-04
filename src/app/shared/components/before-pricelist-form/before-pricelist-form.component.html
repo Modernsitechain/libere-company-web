@@ -1,0 +1,78 @@
+<app-dialog>
+  <header>
+    <h2>Fill the form to get pricelist</h2>
+    <p>
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Rerum, impedit.
+    </p>
+  </header>
+  <app-form [form]="form" (formSubmit)="submit()">
+    <div class="responsive-field">
+      <app-form-field
+        [label]="'form.fullname-label' | translate"
+        [required]="true">
+        <app-input
+          [control]="form.controls.fullName"
+          type="text"
+          [placeholder]="'your full name'" />
+      </app-form-field>
+      <app-form-field
+        [label]="'form.email-label' | translate"
+        [required]="true">
+        <app-input
+          [control]="form.controls.email"
+          type="email"
+          [placeholder]="'your email'" />
+      </app-form-field>
+    </div>
+    <div class="grid-1 mt-4">
+      <app-form-field
+        [label]="'form.phonenumber-label' | translate"
+        [required]="true">
+        <app-input
+          [control]="form.controls.phoneNumber"
+          type="number"
+          [placeholder]="'your phonenumber'" />
+      </app-form-field>
+    </div>
+
+    <div class="responsive-field mt-4">
+      <app-form-field
+        [label]="'form.service-label' | translate"
+        [required]="true">
+        <app-single-select-input
+          [control]="form.controls.service"
+          [options]="serviceOpt"
+          [placeholder]="'pick service'" />
+      </app-form-field>
+
+      <app-form-field
+        [label]="'form.numberperson-label' | translate"
+        [required]="true">
+        <app-single-select-input
+          [control]="form.controls.numberPerson"
+          [options]="numberPersonOpt"
+          [placeholder]="'pick person'" />
+      </app-form-field>
+    </div>
+
+    <div class="grid-1 mt-4">
+      <app-form-field
+        [label]="
+          ('form.date-label' | translate) + ' ' + ('text.optional' | translate)
+        ">
+        <app-input
+          [control]="form.controls.date"
+          type="date"
+          [placeholder]="'form.date-placeholder' | translate" />
+      </app-form-field>
+    </div>
+    <button
+      appButton
+      [stretch]="true"
+      type="submit"
+      class="mt-12"
+      [isDisabled]="form.invalid">
+      {{ 'button.send-get-pricelist' | translate }}
+    </button>
+  </app-form>
+</app-dialog>

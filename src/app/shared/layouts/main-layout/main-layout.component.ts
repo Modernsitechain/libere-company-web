@@ -8,8 +8,10 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { MenuInterface } from '@core/interfaces';
+import { DialogService } from '@core/services';
 import { TranslateModule } from '@ngx-translate/core';
 import { FooterComponent, IconComponent, LabelComponent } from '@shared/components';
+import { BeforePricelistFormComponent } from '@shared/components/before-pricelist-form/before-pricelist-form.component';
 
 @Component({
   selector: 'app-main-layout',
@@ -21,6 +23,7 @@ import { FooterComponent, IconComponent, LabelComponent } from '@shared/componen
 })
 export class MainLayoutComponent {
   private router = inject(Router);
+  private dialogService = inject(DialogService);
 
   public isButtonHide = signal<boolean>(false);
 
@@ -84,7 +87,12 @@ export class MainLayoutComponent {
   }
 
   public getPricelist(){
-    
+    this.dialogService
+      .open(BeforePricelistFormComponent, undefined,false, true)
+      .subscribe((confirmed) => {
+        if (confirmed) {
+        }
+      });
   }
 
   public closeGetPriceList(){

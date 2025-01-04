@@ -3,7 +3,7 @@
 
 :host {
   @include i.flex-column(stretch);
-  @include i.border-radius-t(i.border-radius('lg'));
+  border-radius: i.border-radius('lg');
   width: 100%;
   background-color: t.$white;
   padding: 0.5rem;

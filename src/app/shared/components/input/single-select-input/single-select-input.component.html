@@ -17,7 +17,9 @@
     @if (selectedOption) {
         {{ selectedOption.name }}
     } @else {
+      <span class="placeholder-text">
         {{ placeholder }}
+      </span>
     }
   </p>
 

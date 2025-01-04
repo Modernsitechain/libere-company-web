@@ -1,0 +1,38 @@
+@use 'includes' as i;
+@use 'themes' as t;
+
+:host {
+  display: block;
+  width: 100vw;
+}
+
+.title {
+  margin-bottom: 0.75rem;
+  @include t.text-lg(bold);
+}
+
+app-dialog {
+  text-align: center;
+}
+
+.button-group {
+  @include i.flex-row(center, center);
+  margin-top: 1.5rem;
+  gap: 1rem;
+
+  button {
+    line-height: 1;
+    height: 3rem;
+
+    &.default {
+      color: t.get-color('primary', 700);
+      @include t.text-lg(bold);
+    }
+  }
+}
+
+@include i.breakpoint-up('sm') {
+  :host {
+    max-width: 25.625rem;
+  }
+}

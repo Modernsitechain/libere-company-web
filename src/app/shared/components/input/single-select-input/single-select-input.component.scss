@@ -37,6 +37,10 @@
   p{
     @include t.text-sm();
     color: t.$black;
+
+    .placeholder-text{
+      color: rgba(black, 0.4);
+    }
   }
 
   &.has-icon{
@@ -63,6 +67,7 @@
 
 .placeholder-text{
   font-weight: 400 !important;
+ 
 }
 
 @include i.breakpoint-up(i.$default-breakpoint-up) {

@@ -1,0 +1,25 @@
+<app-dialog (closeClicked)="close()">
+  @if (countdown$) {
+    <h6 class="title">
+      {{ data.title }} <span>{{ countdown$ | async | date: 'm:ss' }} </span>
+    </h6>
+  } @else {
+    <h6 class="title">{{ data.title }}</h6>
+  }
+
+  @if (data.description) {
+    <p class="description" [innerHTML]="data.description | sanitize"></p>
+  }
+
+  <div class="button-group">
+    @if (data.secondaryLabel) {
+      <button appButton [stretch]="true" (click)="close()">
+        <app-label>{{ data.secondaryLabel }}</app-label>
+      </button>
+    }
+
+    <button appButton="solid" [stretch]="true" (click)="close(true)">
+      <app-label>{{ data.primaryLabel }}</app-label>
+    </button>
+  </div>
+</app-dialog>

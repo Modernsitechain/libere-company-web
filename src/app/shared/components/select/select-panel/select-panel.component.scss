@@ -6,7 +6,7 @@
   @include i.flex-column(stretch, flex-start);
   width: 100%;
   height: 100%;
-  overflow: aut;
+  overflow: auto;
 }
 
 header{
@@ -16,8 +16,8 @@ header{
 main {
   @include i.flex-column(stretch, flex-start);
   gap: 0.125rem;
-  max-height: 20vh;
-  overflow-y: auto;
+  max-height: 50vh;
+  overflow-y: scroll;
 }
 
 .option {

@@ -1,0 +1,10 @@
+@use 'themes' as t;
+@use 'includes' as i;
+@use "sass:color";
+
+:host {
+  @include i.flex-column(stretch, center);
+  padding: 1.5rem;
+  background-color: t.$white;
+  border-radius: i.border-radius('lg');
+}
