@@ -45,7 +45,107 @@ export class PricelistSectionComponent {
     {
       imageSource: 'assets/images/pricelists/pricelist-5.jpeg',
       alt: 'pricelist'
-    }
+    },
+    {
+      imageSource: 'assets/images/pricelists/pricelist-6.jpeg',
+      alt: 'pricelist'
+    },
+    {
+      imageSource: 'assets/images/pricelists/pricelist-7.jpeg',
+      alt: 'pricelist'
+    },
+    {
+      imageSource: 'assets/images/pricelists/pricelist-8.jpeg',
+      alt: 'pricelist'
+    },
+    {
+      imageSource: 'assets/images/pricelists/pricelist-9.jpeg',
+      alt: 'pricelist'
+    },
+    {
+      imageSource: 'assets/images/pricelists/pricelist-10.jpeg',
+      alt: 'pricelist'
+    },
+    {
+      imageSource: 'assets/images/pricelists/pricelist-11.jpeg',
+      alt: 'pricelist'
+    },
+    {
+      imageSource: 'assets/images/pricelists/pricelist-12.jpeg',
+      alt: 'pricelist'
+    },
+    {
+      imageSource: 'assets/images/pricelists/pricelist-13.jpeg',
+      alt: 'pricelist'
+    },
+    {
+      imageSource: 'assets/images/pricelists/pricelist-14.jpeg',
+      alt: 'pricelist'
+    },
+    {
+      imageSource: 'assets/images/pricelists/pricelist-15.jpeg',
+      alt: 'pricelist'
+    },
+    {
+      imageSource: 'assets/images/pricelists/pricelist-16.jpeg',
+      alt: 'pricelist'
+    },
+    {
+      imageSource: 'assets/images/pricelists/pricelist-17.jpeg',
+      alt: 'pricelist'
+    },
+    {
+      imageSource: 'assets/images/pricelists/pricelist-18.jpeg',
+      alt: 'pricelist'
+    },
+    {
+      imageSource: 'assets/images/pricelists/pricelist-19.jpeg',
+      alt: 'pricelist'
+    },
+    {
+      imageSource: 'assets/images/pricelists/pricelist-20.jpeg',
+      alt: 'pricelist'
+    },
+    {
+      imageSource: 'assets/images/pricelists/pricelist-21.jpeg',
+      alt: 'pricelist'
+    },
+    {
+      imageSource: 'assets/images/pricelists/pricelist-22.jpeg',
+      alt: 'pricelist'
+    },
+    {
+      imageSource: 'assets/images/pricelists/pricelist-23.jpeg',
+      alt: 'pricelist'
+    },
+    {
+      imageSource: 'assets/images/pricelists/pricelist-24.jpeg',
+      alt: 'pricelist'
+    },
+    {
+      imageSource: 'assets/images/pricelists/pricelist-25.jpeg',
+      alt: 'pricelist'
+    },
+    {
+      imageSource: 'assets/images/pricelists/pricelist-26.jpeg',
+      alt: 'pricelist'
+    },
+    {
+      imageSource: 'assets/images/pricelists/pricelist-27.jpeg',
+      alt: 'pricelist'
+    },
+    {
+      imageSource: 'assets/images/pricelists/pricelist-28.jpeg',
+      alt: 'pricelist'
+    },
+    {
+      imageSource: 'assets/images/pricelists/pricelist-29.jpeg',
+      alt: 'pricelist'
+    },
+    {
+      imageSource: 'assets/images/pricelists/pricelist-30.jpeg',
+      alt: 'pricelist'
+    },
   ];
 
   public selectedIndex = signal<number>(0);
