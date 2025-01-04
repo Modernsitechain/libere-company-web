@@ -46,3 +46,45 @@ header {
 .content::-webkit-scrollbar {
   display: none;
 }
+
+.mobile-load-more-button{
+  display: none;
+}
+
+@include i.breakpoint-down('xs') {
+
+  :host{
+    margin: 2rem 0;
+  }
+  header {
+    @include i.flex-column(flex-start, flex-start);
+    padding: 0 2rem;
+
+    .text {
+      width: 100%;
+      gap: 0;
+
+      h2 {
+        font-size: 2rem;
+      }
+
+      p {
+        width: 100%;
+      }
+    }
+
+    button {
+      display: none;
+    }
+  }
+
+  .content{
+    width: 100%;
+    @include i.flex-column(center, center);
+    padding: 0;
+  }
+
+  .mobile-load-more-button{
+    display: block;
+  }
+}

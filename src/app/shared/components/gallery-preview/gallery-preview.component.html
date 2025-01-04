@@ -26,3 +26,11 @@
         />
   }
 </div>
+
+<div class="mobile-load-more-button">
+  <button appButton="text" [size]="'sm'" (click)="loadMore()">
+    <app-label icon="saxArrowRight1Outline" [iconPosition]="'right'">
+      {{ 'button.load-more' | translate }}
+    </app-label>
+  </button>
+</div>
