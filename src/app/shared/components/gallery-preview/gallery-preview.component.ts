@@ -34,7 +34,6 @@ export class GalleryPreviewComponent {
   private updateFilteredGalleries() {
     const isMobile = window.innerWidth <= 768;
     const sliceCount = isMobile ? 3 : 5;
-    console.log('hey');
     this.filteredGalleries.set(galleries.slice(0, sliceCount));
   }
 
