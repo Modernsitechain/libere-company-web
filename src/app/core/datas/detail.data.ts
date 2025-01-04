@@ -4,6 +4,7 @@ export const detailLists: DetailListInterface[] = [
   {
     id: 'to-have-and-to-hold',
     title: 'To Have and to Hold',
+    date: 'Bandung, 25 December 2024',
     description:
     '"To Have and to Hold" symbolizes a heartfelt promise of love, commitment, and unwavering support. It reflects the enduring bond shared in lifes journey together.',
     details: [

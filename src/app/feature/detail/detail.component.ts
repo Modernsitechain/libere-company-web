@@ -7,13 +7,14 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { detailLists } from '@core/datas';
-import { DetailInterface, DetailListInterface } from '@core/interfaces';
+import { DetailListInterface } from '@core/interfaces';
+import { TranslateModule } from '@ngx-translate/core';
 import { CardComponent, ChipComponent, IconComponent } from '@shared/components';
 
 @Component({
   selector: 'app-detail',
   standalone: true,
-  imports: [ChipComponent, CardComponent, IconComponent],
+  imports: [ChipComponent, CardComponent, IconComponent, TranslateModule],
   templateUrl: './detail.component.html',
   styleUrl: './detail.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
