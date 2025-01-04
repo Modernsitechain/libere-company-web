@@ -58,6 +58,22 @@ nav {
         &:hover {
           text-decoration: underline;
         }
+        
+        &.underlined{
+          text-decoration: underline;
+        }
+      }
+
+      &.special-offer{
+        padding: .5rem 1rem;
+        background-color: black;
+        border-radius: i.border-radius('sm');
+
+        a{
+          color: white;
+          font-family: 'Quicksand';
+          font-weight:600;
+        }
       }
     }
 

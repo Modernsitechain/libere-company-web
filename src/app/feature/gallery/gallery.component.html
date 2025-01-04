@@ -14,7 +14,8 @@
       @for (gallery of filteredGalleries(); track $index) {
         <app-card
         [thumbnailSource]="gallery.thumbnailSource"
-        [detailButton]="gallery.buttonUrl"
+        [overlay]="true"
+        [detailUrl]="'/detail/'+gallery.id"
         [title]="gallery.title"
         [description]="gallery.description"
         />

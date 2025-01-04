@@ -69,7 +69,7 @@
 
 @include i.breakpoint-down('xs') {
   .card {
-    width: 20rem;
+    width: 90vw;
 
     .detail-section{
       padding: .825rem 1.25rem;
@@ -102,9 +102,6 @@
 }
 
 @include i.breakpoint-down('xxs') {
-  .card {
-    width: 16rem;
-  }
 
   .detail-section{
     .detail{

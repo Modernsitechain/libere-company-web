@@ -33,7 +33,8 @@
     "price-list": "Price List",
     "explore-more": "Explore More",
     "submit": "Submit",
-    "detail": "Detail"
+    "detail": "Detail",
+    "back": "Back"
   },
 
   "error-message": {
@@ -48,7 +49,7 @@
   "text": {
     "menu.gallery": "Gallery",
     "menu.price-list": "Price List",
-    "menu.special-offer": "Special Offer",
+    "menu.special-offer": "2025 Special Offer!",
     "menu.faq": "F.A.Q",
     "menu.about-us": "About Us",
     "menu.home": "Home",
