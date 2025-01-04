@@ -2,31 +2,32 @@ import { DetailListInterface } from "@core/interfaces";
 
 export const detailLists: DetailListInterface[] = [
   {
-    id: 'example-wedding',
-    title: 'wedding',
+    id: 'to-have-and-to-hold',
+    title: 'To Have and to Hold',
     description:
-      'Lorem ipsum dolor, sit amet consectetur adipisicing elit. Consequuntur, nobis.',
-    details: []
+    '"To Have and to Hold" symbolizes a heartfelt promise of love, commitment, and unwavering support. It reflects the enduring bond shared in lifes journey together.',
+    details: [
+      {
+        id: 'wedding-1',
+        imageSource: 'assets/images/wedding/wedding-1.jpg',
+      },
+      {
+        id: 'wedding-2',
+        imageSource: 'assets/images/wedding/wedding-2.jpg',
+      },
+      {
+        id: 'wedding-3',
+        imageSource: 'assets/images/wedding/wedding-3.jpg',
+      },
+      {
+        id: 'wedding-4',
+        imageSource: 'assets/images/wedding/wedding-4.jpg',
+      },
+      {
+        id: 'wedding-5',
+        imageSource: 'assets/images/wedding/wedding-5.jpg',
+      },
+    ]
   },
-  {
-    id: 'example-graduation',
-    title: 'graduation',
-    description:
-      'Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis laboriosam iure dicta aliquam sunt vel',
-    details: []
-  },
-  {
-    id: 'example-birthday',
-    title: 'birthday',
-    description:
-      'adipisicing elit. Magni delectus ullam cupiditate. Alias, temporibus? Possimus fugiat numquam tenetur vitae rem!',
-    details: []
-  },
-  {
-    id: 'example-family',
-    title: 'family',
-    description:
-      'sit amet consectetur adipisicing elit. Consequuntur, nobis. Lorem ipsum dolor sit amet',
-    details: []
-  }
+
 ];

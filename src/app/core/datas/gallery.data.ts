@@ -4,35 +4,11 @@ import { GalleryInterface } from '@core/interfaces';
 
 export const galleries: GalleryInterface[] = [
   {
-    id: 'example-wedding',
-    thumbnailSource: 'assets/images/hero/hero-image-3.jpeg',
-    title: 'wedding',
+    id: 'to-have-and-to-hold',
+    thumbnailSource: 'assets/images/wedding/wedding-1.jpg',
+    title: 'To Have and to Hold',
     description:
-      'Lorem ipsum dolor, sit amet consectetur adipisicing elit. Consequuntur, nobis.',
+      '"To Have and to Hold" symbolizes a heartfelt promise of love, commitment, and unwavering support. It reflects the enduring bond shared in lifes journey together.',
     serviceType: ServicesListEnum.WEDDING
-  },
-  {
-    id: 'example-graduation',
-    thumbnailSource: 'assets/images/people/eva.jpg',
-    title: 'graduation',
-    description:
-      'Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis laboriosam iure dicta aliquam sunt vel',
-    serviceType: ServicesListEnum.GRADUATION
-  },
-  {
-    id: 'example-birthday',
-    thumbnailSource: 'assets/images/people/jamal.jpg',
-    title: 'birthday',
-    description:
-      'adipisicing elit. Magni delectus ullam cupiditate. Alias, temporibus? Possimus fugiat numquam tenetur vitae rem!',
-    serviceType: ServicesListEnum.BIRTHDAY
-  },
-  {
-    id: 'example-family',
-    thumbnailSource: 'assets/images/hero/hero-image-5.jpeg',
-    title: 'family',
-    description:
-      'sit amet consectetur adipisicing elit. Consequuntur, nobis. Lorem ipsum dolor sit amet',
-    serviceType: ServicesListEnum.FAMILY
-  },
+  }
 ];
