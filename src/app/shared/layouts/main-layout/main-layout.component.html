@@ -37,3 +37,14 @@
 <section class="section-footer">
   <app-footer />
 </section>
+
+<div class="pricelist-button hide"
+[class.hide]="isButtonHide()"
+>
+  <button type="button" (click)="closeGetPriceList()" >
+    <app-icon name="saxArrowRight3Outline"></app-icon>
+  </button>
+  <button type="button" (click)="getPricelist()">
+    <app-label icon="saxBook1Outline" >Get Pricelist</app-label>
+  </button>
+</div>

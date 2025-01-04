@@ -9,18 +9,20 @@ import {
 import { Router } from '@angular/router';
 import { MenuInterface } from '@core/interfaces';
 import { TranslateModule } from '@ngx-translate/core';
-import { FooterComponent, IconComponent } from '@shared/components';
+import { FooterComponent, IconComponent, LabelComponent } from '@shared/components';
 
 @Component({
   selector: 'app-main-layout',
   standalone: true,
-  imports: [TranslateModule, IconComponent, FooterComponent, NgOptimizedImage],
+  imports: [TranslateModule, IconComponent, FooterComponent, NgOptimizedImage, LabelComponent],
   templateUrl: './main-layout.component.html',
   styleUrl: './main-layout.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MainLayoutComponent {
   private router = inject(Router);
+
+  public isButtonHide = signal<boolean>(false);
 
   public menus: MenuInterface[] = [
     {
@@ -79,5 +81,13 @@ export class MainLayoutComponent {
     const path = this.router.url;
     const lastSegment = '/' + path.split('/').pop();
     return lastSegment;
+  }
+
+  public getPricelist(){
+    
+  }
+
+  public closeGetPriceList(){
+    this.isButtonHide.set(!this.isButtonHide())
   }
 }
