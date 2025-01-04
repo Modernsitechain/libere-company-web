@@ -27,9 +27,10 @@ import { Router } from '@angular/router';
 })
 export class CardComponent {
   public thumbnailSource = input.required<string>();
-  public title = input.required<string>();
+  public title = input<string|undefined>(undefined);
   public description = input<string | undefined>(undefined);
-  public detailUrl = input.required<string>();
+  public detailUrl = input<string | undefined>(undefined);
+  public overlay = input<boolean>(false);
 
   public router = inject(Router);
 

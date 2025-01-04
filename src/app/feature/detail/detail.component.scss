@@ -5,8 +5,29 @@
   @include i.flex-column();
   width: 100%;
   height: fit-content;
-  margin-top: 10rem;
+  margin-top: 8rem;
 }
+
+.back-wrap{
+  width: 100%;
+  margin-bottom: .625rem;
+  padding: 0 4rem;
+  a{
+    width: fit-content;
+    @include i.flex(center, flex-start);
+    gap: .25rem;
+
+    app-icon{
+      @include i.flex(center, center);
+      font-size: 1.25rem;
+    }
+    
+    span{
+      font-size: 1rem;
+    }
+  }
+}
+
 
 header {
   @include i.flex(center, space-between);
@@ -37,5 +58,71 @@ header {
 
   p {
     color: rgba(black, 0.5);
+  }
+}
+
+.content {
+  margin-top: 3rem;
+  @include i.flex-row(center, center);
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+@include i.breakpoint-down('xs') {
+  :host{
+    margin-top: 6rem;
+  }
+
+  .back-wrap{
+    padding: 0 1.75rem;
+  }
+
+  header{
+    @include i.flex-column(center, center);
+    gap: 1.2rem;
+
+    .left{
+      width: 90vw;
+      
+      h2{
+        width: 100%;
+        text-align: center;
+      }
+      p{
+        width: 100%;
+        text-align: center;
+      }
+    }
+
+    .right {
+      @include i.flex(center, center);
+      width: 90vw;
+    }
+  }
+
+  .content{
+    margin-top: 2rem;
+  }
+}
+
+@include i.breakpoint-down('xxs') {
+  :host{
+    margin-top:5.5rem;
+  }
+
+  header{
+    .left{
+      h2{
+        font-size: 1.625rem;
+      }
+      p{
+        font-size: .8rem;
+      }
+    }
+  }
+
+  .content{
+    margin-top: 1.5rem;
+    gap: 1rem;
   }
 }

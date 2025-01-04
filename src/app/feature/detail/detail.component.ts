@@ -8,12 +8,12 @@ import {
 import { ActivatedRoute, Router } from '@angular/router';
 import { detailLists } from '@core/datas';
 import { DetailInterface, DetailListInterface } from '@core/interfaces';
-import { ChipComponent } from '@shared/components';
+import { CardComponent, ChipComponent, IconComponent } from '@shared/components';
 
 @Component({
   selector: 'app-detail',
   standalone: true,
-  imports: [ChipComponent],
+  imports: [ChipComponent, CardComponent, IconComponent],
   templateUrl: './detail.component.html',
   styleUrl: './detail.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

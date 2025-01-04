@@ -1,3 +1,10 @@
+<div class="back-wrap">
+  <a href="/gallery">
+    <app-icon name="saxArrowLeftOutline"></app-icon>
+    <span>Back</span>
+  </a>
+</div>
+
 <header>
   <div class="left">
     <h2>{{ data()?.title }}</h2>
@@ -7,5 +14,9 @@
 </header>
 
 <div class="content">
-    
+    @for (detail of data()?.details; track $index) {
+      <app-card
+        [thumbnailSource]="detail.imageSource"
+        />
+    }
 </div>
