@@ -58,6 +58,6 @@ $input-padding: 0.825rem .825rem;
   }
 
   &::placeholder {
-    color: t.$black;
+    color: rgba(black, 0.4);
   }
 }
