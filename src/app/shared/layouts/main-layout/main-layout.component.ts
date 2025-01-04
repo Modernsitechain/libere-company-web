@@ -3,8 +3,10 @@ import {
   ChangeDetectionStrategy,
   Component,
   HostListener,
+  inject,
   signal
 } from '@angular/core';
+import { Router } from '@angular/router';
 import { MenuInterface } from '@core/interfaces';
 import { TranslateModule } from '@ngx-translate/core';
 import { FooterComponent, IconComponent } from '@shared/components';
@@ -18,7 +20,17 @@ import { FooterComponent, IconComponent } from '@shared/components';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MainLayoutComponent {
+  private router = inject(Router);
+
   public menus: MenuInterface[] = [
+    {
+      label: 'text.menu.special-offer',
+      url: '/special-offer'
+    },
+    {
+      label: 'text.menu.home',
+      url: '/home'
+    },
     {
       label: 'text.menu.gallery',
       url: '/gallery'
@@ -26,10 +38,6 @@ export class MainLayoutComponent {
     {
       label: 'text.menu.price-list',
       url: '/price-list'
-    },
-    {
-      label: 'text.menu.special-offer',
-      url: '/special-offer'
     },
     {
       label: 'text.menu.faq',
@@ -63,8 +71,13 @@ export class MainLayoutComponent {
 
   public isMenuOpen = signal<boolean>(false);
 
-  public toggleMenu(){
+  public toggleMenu() {
     this.isMenuOpen.set(!this.isMenuOpen());
   }
 
+  public isChoosedPage(): string {
+    const path = this.router.url;
+    const lastSegment = '/' + path.split('/').pop();
+    return lastSegment;
+  }
 }
