@@ -16,7 +16,7 @@
 </header>
 
 <div class="content">
-  @for (gallery of filteredGalleries; track $index) {
+  @for (gallery of filteredGalleries(); track $index) {
     <app-card
         [thumbnailSource]="gallery.thumbnailSource"
         [overlay]="true"
