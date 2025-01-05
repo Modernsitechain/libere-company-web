@@ -2,21 +2,34 @@ import { NgOptimizedImage } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  effect,
   HostListener,
   inject,
   signal
 } from '@angular/core';
 import { Router } from '@angular/router';
+import { SessionStorageKey } from '@core/enums';
 import { MenuInterface } from '@core/interfaces';
 import { DialogService } from '@core/services';
+import { SessionStorageService } from '@core/services/session-storage/session-storage.service';
 import { TranslateModule } from '@ngx-translate/core';
-import { FooterComponent, IconComponent, LabelComponent } from '@shared/components';
+import {
+  FooterComponent,
+  IconComponent,
+  LabelComponent
+} from '@shared/components';
 import { BeforePricelistFormComponent } from '@shared/components/before-pricelist-form/before-pricelist-form.component';
 
 @Component({
   selector: 'app-main-layout',
   standalone: true,
-  imports: [TranslateModule, IconComponent, FooterComponent, NgOptimizedImage, LabelComponent],
+  imports: [
+    TranslateModule,
+    IconComponent,
+    FooterComponent,
+    NgOptimizedImage,
+    LabelComponent
+  ],
   templateUrl: './main-layout.component.html',
   styleUrl: './main-layout.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -24,14 +37,16 @@ import { BeforePricelistFormComponent } from '@shared/components/before-pricelis
 export class MainLayoutComponent {
   private router = inject(Router);
   private dialogService = inject(DialogService);
+  private sessionStorageService = inject(SessionStorageService);
 
   public isButtonHide = signal<boolean>(false);
+  public isPromotionBarHide = signal<boolean>(false);
 
   public menus: MenuInterface[] = [
-    {
-      label: 'text.menu.special-offer',
-      url: '/special-offer'
-    },
+    // {
+    //   label: 'text.menu.special-offer',
+    //   url: '/special-offer'
+    // },
     {
       label: 'text.menu.home',
       url: '/home'
@@ -57,6 +72,15 @@ export class MainLayoutComponent {
   public showNavbar = signal<boolean>(true);
   private prevScrollPos = window.scrollY;
   private hideThreshold = 70;
+
+  constructor() {
+    const sessionPromotionBar = this.sessionStorageService.get(
+      SessionStorageKey.SHOW_PROMOTION_BAR
+    );
+    if (sessionPromotionBar ===  false) {
+      this.isPromotionBarHide.set(true);
+    }
+  }
 
   @HostListener('window:scroll', [])
   onScroll() {
@@ -86,16 +110,21 @@ export class MainLayoutComponent {
     return lastSegment;
   }
 
-  public getPricelist(){
+  public getPricelist() {
     this.dialogService
-      .open(BeforePricelistFormComponent, undefined,false, true)
+      .open(BeforePricelistFormComponent, undefined, false, true)
       .subscribe((confirmed) => {
         if (confirmed) {
         }
       });
   }
 
-  public closeGetPriceList(){
-    this.isButtonHide.set(!this.isButtonHide())
+  public closeGetPriceList() {
+    this.isButtonHide.set(!this.isButtonHide());
+  }
+
+  public closePromotionBar(): void {
+    this.isPromotionBarHide.set(true);
+    this.sessionStorageService.set(SessionStorageKey.SHOW_PROMOTION_BAR, false);
   }
 }

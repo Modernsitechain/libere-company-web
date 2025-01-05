@@ -1,4 +1,12 @@
-<nav [class.visible]="showNavbar()">
+<div class="promo-bar" [class.hide-promotion]="isPromotionBarHide()">
+  <div></div>
+  <p>{{'text.promotion-text' | translate}}</p>
+  <button class="icon" type="button" (click)="closePromotionBar()">
+    <app-icon name="saxCloseCircleOutline"></app-icon>
+  </button>
+</div>
+
+<nav [class.visible]="showNavbar()" [class.hide-promotion]="isPromotionBarHide()">
   <div class="logo">
     <a href="/home">
       <div class="logo__wrapper">
