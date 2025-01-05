@@ -9,10 +9,38 @@
   position: relative;
 }
 
+.promo-bar {
+  position: fixed;
+  background-color: black;
+  width: 100%;
+  height: 35px;
+  z-index: 400;
+  @include i.flex(center, space-between);
+  padding: 0 2rem;
+
+  p {
+    color: white;
+  }
+
+  .icon {
+    cursor: pointer;
+    background-color: transparent;
+    color: white;
+    app-icon {
+      @include i.flex(center, center);
+      font-size: 1.2rem;
+    }
+  }
+
+  &.hide-promotion {
+    display: none;
+  }
+}
+
 nav {
   @include i.shadow();
   position: fixed;
-  top: 0;
+  top: 35px;
   width: 100%;
   height: fit-content;
   background-color: white;
@@ -24,6 +52,10 @@ nav {
 
   transition: transform 0.3s ease-in-out;
   transform: translateY(-100%);
+
+  &.hide-promotion {
+    top: 0;
+  }
 
   &.visible {
     transform: translateY(0);
