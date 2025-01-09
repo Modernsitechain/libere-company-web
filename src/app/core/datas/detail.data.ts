@@ -2,61 +2,44 @@ import { DetailListInterface } from '@core/interfaces';
 
 export const detailLists: DetailListInterface[] = [
   {
-    id: 'to-have-and-to-hold',
-    title: 'To Have and to Hold',
-    date: 'Bandung, 25 December 2024',
+    id: 'wedding-natashya-randy',
+    title: 'Wedding of Natashya Randy',
+    date: 'Bandung, 2024',
     description:
       '"To Have and to Hold" symbolizes a heartfelt promise of love, commitment, and unwavering support. It reflects the enduring bond shared in lifes journey together.',
     details: [
       {
-        id: 'wedding-1',
-        imageSource: 'assets/images/wedding/wedding-1.jpg'
+        id: 'natashya-randy-1',
+        imageSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-25.JPG'
       },
       {
-        id: 'wedding-2',
-        imageSource: 'assets/images/wedding/wedding-2.jpg'
+        id: 'natashya-randy-2',
+        imageSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-61.JPG'
       },
       {
-        id: 'wedding-3',
-        imageSource: 'assets/images/wedding/wedding-3.jpg'
+        id: 'natashya-randy-3',
+        imageSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-76.JPG'
       },
       {
-        id: 'wedding-4',
-        imageSource: 'assets/images/wedding/wedding-4.jpg'
+        id: 'natashya-randy-4',
+        imageSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-89.JPG'
       },
       {
-        id: 'wedding-5',
-        imageSource: 'assets/images/wedding/wedding-5.jpg'
-      }
-    ]
-  },
-  {
-    id: 'from-this-day-forward',
-    title: 'From This Day Forward',
-    date: 'Bandung, 1 January 2025',
-    description:
-      'It signifies a fresh beginning and a pledge to embrace the future together. This phrase marks a commitment to building a shared life filled with love, trust, and hope.',
-    details: [
-      {
-        id: 'wedding-6',
-        imageSource: 'assets/images/wedding/wedding-6.jpg'
+        id: 'natashya-randy-5',
+        imageSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-104.JPG'
       },
       {
-        id: 'wedding-7',
-        imageSource: 'assets/images/wedding/wedding-7.jpg'
+        id: 'natashya-randy-6',
+        imageSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-112.JPG'
       },
       {
-        id: 'wedding-8',
-        imageSource: 'assets/images/wedding/wedding-8.jpg'
+        id: 'natashya-randy-7',
+        imageSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-115.JPG'
       },
       {
-        id: 'wedding-9',
-        imageSource: 'assets/images/wedding/wedding-9.jpg'
+        id: 'natashya-randy-8',
+        imageSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-132.JPG'
       },
-      {
-        id: 'wedding-10',
-        imageSource: 'assets/images/wedding/wedding-10.jpg'
-      }
     ]
   },
   {

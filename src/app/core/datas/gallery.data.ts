@@ -3,21 +3,12 @@ import { GalleryInterface } from '@core/interfaces';
 
 export const galleries: GalleryInterface[] = [
   {
-    id: 'to-have-and-to-hold',
-    thumbnailSource: 'assets/images/wedding/wedding-1.jpg',
-    title: 'To Have and to Hold',
-    date: 'Bandung, 25 December 2024',
+    id: 'wedding-natashya-randy',
+    thumbnailSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-25.JPG',
+    title: 'Wedding of Natashya Randy',
+    date: 'Bandung, 2024',
     description:
       '"To Have and to Hold" symbolizes a heartfelt promise of love, commitment, and unwavering support. It reflects the enduring bond shared in lifes journey together.',
-    serviceType: ServicesListEnum.WEDDING
-  },
-  {
-    id: 'from-this-day-forward',
-    thumbnailSource: 'assets/images/wedding/wedding-6.jpg',
-    title: 'From This Day Forward',
-    date: 'Bandung, 1 January 2025',
-    description:
-      'It signifies a fresh beginning and a pledge to embrace the future together. This phrase marks a commitment to building a shared life filled with love, trust, and hope.',
     serviceType: ServicesListEnum.WEDDING
   },
   {
