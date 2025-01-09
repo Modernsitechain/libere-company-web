@@ -10,35 +10,35 @@ export const detailLists: DetailListInterface[] = [
     details: [
       {
         id: 'natashya-randy-1',
-        imageSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-25.JPG'
+        imageSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-25.jpg'
       },
       {
         id: 'natashya-randy-2',
-        imageSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-61.JPG'
+        imageSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-61.jpg'
       },
       {
         id: 'natashya-randy-3',
-        imageSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-76.JPG'
+        imageSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-76.jpg'
       },
       {
         id: 'natashya-randy-4',
-        imageSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-89.JPG'
+        imageSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-89.jpg'
       },
       {
         id: 'natashya-randy-5',
-        imageSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-104.JPG'
+        imageSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-104.jpg'
       },
       {
         id: 'natashya-randy-6',
-        imageSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-112.JPG'
+        imageSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-112.jpg'
       },
       {
         id: 'natashya-randy-7',
-        imageSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-115.JPG'
+        imageSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-115.jpg'
       },
       {
         id: 'natashya-randy-8',
-        imageSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-132.JPG'
+        imageSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-132.jpg'
       },
     ]
   },

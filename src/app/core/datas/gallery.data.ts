@@ -4,7 +4,7 @@ import { GalleryInterface } from '@core/interfaces';
 export const galleries: GalleryInterface[] = [
   {
     id: 'wedding-natashya-randy',
-    thumbnailSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-25.JPG',
+    thumbnailSource: 'assets/images/wedding/natashya-randy/Nathasya & Randy-25.jpg',
     title: 'Wedding of Natashya Randy',
     date: 'Bandung, 2024',
     description:
