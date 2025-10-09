@@ -1,0 +1,135 @@
+.coming-soon-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #000; // Hitam solid
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+  font-family: 'Segoe UI', sans-serif;
+
+  // AI neon accent - glowing blobs
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.6;
+    z-index: 0;
+    animation: float 10s infinite ease-in-out alternate;
+  }
+
+  &::before {
+    width: 400px;
+    height: 400px;
+    background: linear-gradient(45deg, #00f0ff, #7f00ff);
+    top: -100px;
+    left: -100px;
+  }
+
+  &::after {
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(45deg, #ff00cc, #3333ff);
+    bottom: -80px;
+    right: -80px;
+  }
+
+  .content {
+    position: relative;
+    z-index: 1; // make sure above glowing background
+    animation: fadeIn 2s ease-in-out;
+    max-width: 600px;
+    padding: 20px;
+  }
+
+  .logo {
+    width: 100px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 10px #00f0ff);
+  }
+
+  .title {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px #00f0ff;
+  }
+
+  .subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    opacity: 0.8;
+  }
+
+  .countdown {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+
+    .time-box {
+      flex: 1;
+      margin: 0 5px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 15px;
+      backdrop-filter: blur(5px);
+
+      .number {
+        font-size: 2rem;
+        font-weight: bold;
+        display: block;
+      }
+
+      .label {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        opacity: 0.8;
+      }
+    }
+  }
+
+  .email-form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+
+    input {
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      width: 60%;
+      background-color: #111;
+      color: #fff;
+      border: 1px solid #444;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      background: linear-gradient(120deg, #00f0ff, #7f00ff);
+      border-radius: 5px;
+      font-weight: bold;
+      color: black;
+      cursor: pointer;
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, 50px); }
+  }
+}
+
+h2{
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
